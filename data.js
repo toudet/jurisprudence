@@ -1,11 +1,3 @@
-/* Bibliothèque d'arrêts — résumés rédigés à des fins pédagogiques.
-   Références vérifiées sur les textes officiels (Conseil d'État — ArianeWeb,
-   Cour de cassation — Judilibre, Conseil constitutionnel, Légifrance, EUR-Lex).
-   Chaque fiche comporte : faits, problème, solution, notions clés, portée
-   et un quiz de compréhension (options[bonne] = index de la bonne réponse).
-   Une fiche par jour de l'année : la fiche du jour est datée du même jour
-   et du même mois (dateISO) que la date du jour. */
-
 window.ARRETS = [
   {
     "id": "ca-paris-2026-01-01-2600001",
@@ -683,48 +675,48 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2024-01-16-490870",
-    "nom": "Association Droit au Logement Paris et environs",
-    "kind": "Ordonnance",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "16 janvier 2024",
-    "dateISO": "2024-01-16",
-    "numero": "n° 490870",
-    "matiere": "Libertés publiques",
-    "matiereKey": "liberte",
-    "titre": "Liberté de manifester : l’interdiction nocturne disproportionnée",
-    "faits": "Une association déclare une manifestation statique avec campement provisoire sur une place parisienne, du 10 au 17 janvier 2024. Le préfet de police interdit toute installation et les rassemblements entre 21 heures et 10 heures. Le juge des référés du tribunal administratif suspend cet arrêté ; le ministre de l’intérieur relève appel moins de quarante-huit heures avant la fin de la manifestation.",
-    "probleme": "L’interdiction des installations et des rassemblements nocturnes dans une manifestation statique déclarée porte-t-elle une atteinte excessive à la liberté de manifester ?",
-    "solution": "Le ministre n’apporte aucun élément de nature à remettre en cause l’appréciation du premier juge sur les troubles à l’ordre public allégués : il se borne à des considérations générales sur l’indisponibilité nocturne des forces de l’ordre. Les motifs invoqués pour la première fois en appel, tirés du détournement de l’objet revendicatif et de la protection de la dignité des participants, ne suffisent pas davantage à remettre en cause le constat d’une atteinte excessive à la liberté de manifester. La requête est rejetée.",
+    "id": "cc-1982-01-16-81132dc",
+    "nom": "Loi de nationalisation",
+    "kind": "Décision",
+    "court": "Conseil constitutionnel",
+    "courtShort": "CC",
+    "date": "16 janvier 1982",
+    "dateISO": "1982-01-16",
+    "numero": "n° 81-132 DC",
+    "matiere": "Droit constitutionnel",
+    "matiereKey": "constitutionnel",
+    "titre": "Nationalisations : le contrôle constitutionnel de la loi",
+    "faits": "Le Parlement adopte une loi nationalisant plusieurs groupes bancaires et industriels. Des parlementaires saisissent le Conseil constitutionnel, notamment sur les conditions de transfert de propriété et l’indemnisation des actionnaires.",
+    "probleme": "À quelles conditions une loi de nationalisation respecte-t-elle les exigences constitutionnelles relatives à la propriété et à l’indemnisation ?",
+    "solution": "Le Conseil constitutionnel juge que le législateur peut décider des nationalisations, mais que l’indemnisation doit être juste. Les dispositions d’indemnisation étant inséparables du reste de la loi, il déclare l’ensemble de la loi non conforme à la Constitution.",
     "notions": [
       {
-        "terme": "Liberté de manifester",
-        "definition": "Liberté fondamentale qui permet de se réunir et de défiler pour exprimer une opinion, sous réserve de déclaration préalable."
+        "terme": "Contrôle de constitutionnalité",
+        "definition": "Contrôle de la conformité d’une loi à la Constitution et aux normes auxquelles renvoie son Préambule."
       },
       {
-        "terme": "Manifestation statique",
-        "definition": "Rassemblement sur un lieu fixe, par opposition à un défilé, qui peut s’accompagner d’une installation prolongée."
+        "terme": "Droit de propriété",
+        "definition": "Droit protégé par la Déclaration de 1789, dont les atteintes doivent répondre aux conditions constitutionnelles."
       },
       {
-        "terme": "Contrôle de proportionnalité",
-        "definition": "Contrôle par lequel le juge vérifie que la mesure de police est nécessaire et adaptée au but d’ordre public poursuivi, sans excès."
+        "terme": "Nationalisation",
+        "definition": "Transfert d’une entreprise du secteur privé au secteur public selon les règles fixées par la loi."
       }
     ],
-    "portee": "L’ordonnance rappelle que la restriction de la liberté de manifester doit être justifiée par des éléments concrets et proportionnée à l’objectif de maintien de l’ordre public.",
+    "portee": "La décision illustre le contrôle des lois économiques et la protection constitutionnelle de la propriété lors des nationalisations.",
     "quiz": {
-      "question": "Pourquoi la requête du ministre de l’intérieur est-elle rejetée ?",
+      "question": "Quel enjeu constitutionnel majeur le Conseil examine-t-il dans cette décision ?",
       "options": [
-        "Parce que l’arrêté du préfet de police avait été signé par une autorité incompétente",
-        "Parce que le ministre n’apporte aucun élément remettant en cause le caractère excessif de l’atteinte à la liberté de manifester",
-        "Parce que la manifestation était terminée avant la tenue de l’audience"
+        "La conformité des nationalisations, notamment au regard de la propriété et de son indemnisation",
+        "La compétence des juridictions pénales pour contrôler les décrets",
+        "Le droit de grève dans les entreprises publiques"
       ],
-      "bonne": 1,
-      "explication": "Le ministre se borne à des considérations générales et ses nouveaux motifs ne suffisent pas à remettre en cause le constat d’une atteinte excessive à la liberté de manifester."
+      "bonne": 0,
+      "explication": "Le Conseil contrôle les conditions de nationalisation et les garanties offertes aux actionnaires."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2024-01-16/490870"
+      "label": "Texte intégral — Conseil constitutionnel",
+      "url": "https://www.conseil-constitutionnel.fr/decision/1982/81132DC.htm"
     }
   },
   {
@@ -953,48 +945,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2024-01-22-490273",
-    "nom": "Mme B.",
-    "kind": "Ordonnance",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "22 janvier 2024",
-    "dateISO": "2024-01-22",
-    "numero": "n° 490273",
+    "id": "tc-1921-01-22-00706",
+    "nom": "Bac d’Eloka",
+    "kind": "Arrêt",
+    "court": "Tribunal des conflits",
+    "courtShort": "TC",
+    "date": "22 janvier 1921",
+    "dateISO": "1921-01-22",
+    "numero": "n° 00706",
     "matiere": "Droit administratif",
     "matiereKey": "administratif",
-    "titre": "Aide juridictionnelle : le juge doit répondre aux frais de l’avocat",
-    "faits": "Le juge des référés du tribunal administratif de Grenoble a enjoint à l’État de prendre en charge un demandeur d’asile dans le dispositif d’hébergement d’urgence, puis liquidé l’astreinte. Son avocate, désignée au titre de l’aide juridictionnelle, relève appel de l’ordonnance de liquidation en ce qu’elle a rejeté ses conclusions tendant à la condamnation de l’État à lui verser ses honoraires sur le fondement de l’article 37 de la loi du 10 juillet 1991.",
-    "probleme": "Le juge qui omet de statuer sur les conclusions présentées par l’avocat d’un bénéficiaire de l’aide juridictionnelle au titre de ses honoraires entache-t-il sa décision d’irrégularité ?",
-    "solution": "L’avocat d’un bénéficiaire de l’aide juridictionnelle a seul qualité pour exercer un recours contre le rejet de ses conclusions présentées sur le fondement de l’article 37 de la loi du 10 juillet 1991. En ne se prononçant pas, après les avoir visées, sur ces conclusions, le juge des référés a entaché son ordonnance d’irrégularité. L’ordonnance est annulée dans cette mesure, mais le Conseil d’État rejette les conclusions de l’avocate : il n’y a pas lieu, en l’espèce, de mettre ces sommes à la charge de l’État.",
+    "titre": "Service public industriel et commercial : le juge compétent",
+    "faits": "Un bac exploité contre rémunération par la colonie de Côte-d’Ivoire fait naufrage et endommage un véhicule. La société propriétaire saisit le juge judiciaire pour obtenir réparation.",
+    "probleme": "Quel ordre de juridiction juge les dommages causés par un service public exploité dans les mêmes conditions qu’une entreprise privée ?",
+    "solution": "Le Tribunal des conflits relève que le bac assure un service de transport rémunéré dans des conditions comparables à celles d’un industriel ordinaire. Le litige relève donc du juge judiciaire.",
     "notions": [
       {
-        "terme": "Aide juridictionnelle",
-        "definition": "Dispositif par lequel l’État prend en charge tout ou partie des frais de justice d’une personne dont les ressources sont insuffisantes."
+        "terme": "SPIC",
+        "definition": "Service public industriel et commercial, dont l’activité et le fonctionnement se rapprochent de ceux d’une entreprise privée."
       },
       {
-        "terme": "Article 37 de la loi du 10 juillet 1991",
-        "definition": "Texte qui permet à l’avocat d’un bénéficiaire de l’aide juridictionnelle de demander au juge de condamner la partie perdante à lui payer une somme au titre de ses honoraires."
-      },
-      {
-        "terme": "Recours de l’avocat",
-        "definition": "Voie de recours ouverte à l’avocat contre le rejet total ou partiel des conclusions qu’il a présentées au titre de l’aide juridictionnelle."
+        "terme": "Compétence juridictionnelle",
+        "definition": "Répartition des litiges entre les ordres administratif et judiciaire."
       }
     ],
-    "portee": "L’ordonnance précise que le juge doit se prononcer sur les conclusions de l’avocat relatives à ses honoraires et que celui-ci peut les contester seul.",
+    "portee": "L’arrêt fonde la distinction entre services publics administratifs et industriels et commerciaux, ainsi que ses conséquences sur la compétence du juge.",
     "quiz": {
-      "question": "Quelle irrégularité le juge des référés du tribunal administratif a-t-il commise ?",
+      "question": "Pourquoi le juge judiciaire est-il compétent dans l’affaire du bac d’Eloka ?",
       "options": [
-        "Il a liquidé l’astreinte sans avoir convoqué les parties à une audience",
-        "Il a refusé d’accorder l’aide juridictionnelle au demandeur",
-        "Il n’a pas répondu aux conclusions de l’avocate présentées au titre de l’article 37 de la loi du 10 juillet 1991"
+        "Le bac fournit, contre rémunération, un service de transport exploité comme une entreprise ordinaire",
+        "Tout dommage causé par une personne publique relève du juge judiciaire",
+        "La société a choisi librement l’ordre de juridiction"
       ],
-      "bonne": 2,
-      "explication": "Après les avoir visées, le juge ne s’est pas prononcé sur les conclusions de l’avocate relatives à ses honoraires : l’ordonnance est irrégulière dans cette mesure."
+      "bonne": 0,
+      "explication": "Le service de transport était exploité dans les mêmes conditions qu’un industriel ordinaire."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2024-01-22/490273"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/TC/decision/1921-01-22/00706"
     }
   },
   {
@@ -1628,93 +1616,85 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2026-02-06-503285",
-    "nom": "M. B",
-    "kind": "Décision",
+    "id": "ce-1903-02-06-07496",
+    "nom": "Terrier",
+    "kind": "Arrêt",
     "court": "Conseil d’État",
     "courtShort": "CE",
-    "date": "6 février 2026",
-    "dateISO": "2026-02-06",
-    "numero": "n° 503285",
-    "matiere": "Fonction publique",
-    "matiereKey": "fonctionpublique",
-    "titre": "Un policier hors service reste en service s’il intervient",
-    "faits": "Le 9 septembre 2018 au matin, M. B, gardien de la paix à Marseille, intervient, en dehors de ses heures normales de service et alors qu’il sort d’un établissement de nuit, sur une altercation sur la voie publique. Il est agressé et grièvement blessé. Le préfet refuse de reconnaître l’imputabilité au service de ses blessures, et la cour administrative d’appel rejette son recours en retenant une faute personnelle, car il présentait un taux d’alcoolémie élevé.",
-    "probleme": "Un policier blessé en intervenant de sa propre initiative hors service commet-il une faute personnelle lorsque son alcoolémie est élevée ?",
-    "solution": "Le Conseil d’État juge que lorsqu’un fonctionnaire actif de la police nationale intervient, en dehors de ses heures normales de service et même de sa propre initiative, pour porter assistance, prévenir ou réprimer un trouble à l’ordre public ou protéger les personnes et les biens, l’accident survenu dans ces circonstances constitue un accident de service, sauf faute personnelle ou circonstance particulière le détachant du service. En retenant une faute personnelle au seul motif de l’alcoolémie, alors que l’intéressé n’était pas intervenu de manière inappropriée aux circonstances, la cour a inexactement qualifié les faits.",
+    "date": "6 février 1903",
+    "dateISO": "1903-02-06",
+    "numero": "n° 7496",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "Service public départemental et compétence administrative",
+    "faits": "Un particulier réclame au département la rémunération promise pour la destruction d’animaux nuisibles. L’administration refuse de lui verser la somme demandée.",
+    "probleme": "Le litige relatif à l’exécution d’une mission départementale de service public relève-t-il du juge administratif ?",
+    "solution": "Le Conseil d’État se reconnaît compétent pour connaître du litige, qui porte sur l’exécution d’un service public organisé par le département.",
     "notions": [
       {
-        "terme": "Accident de service",
-        "definition": "Accident survenu à un fonctionnaire dans l’exercice ou à l’occasion de ses fonctions ; il est imputable au service et ouvre droit à protection et à réparation."
+        "terme": "Service public",
+        "definition": "Activité d’intérêt général assumée ou contrôlée par une personne publique."
       },
       {
-        "terme": "Faute personnelle",
-        "definition": "Faute commise par un agent qui, par sa gravité ou son caractère étranger au service, détache l’acte du service et engage la responsabilité personnelle de son auteur."
-      },
-      {
-        "terme": "Imputabilité au service",
-        "definition": "Reconnaissance du lien entre une blessure ou une maladie et le service, qui conditionne la prise en charge par l’employeur public."
+        "terme": "Compétence administrative",
+        "definition": "Compétence du juge administratif pour connaître, en principe, des litiges liés à l’action administrative."
       }
     ],
-    "portee": "La décision protège le fonctionnaire de police qui porte assistance hors service : sa blessure est présumée imputable au service, sauf faute personnelle caractérisée.",
+    "portee": "Dans le prolongement de Blanco, l’arrêt rattache la compétence administrative à l’existence d’un service public départemental.",
     "quiz": {
-      "question": "Dans quelles circonstances la blessure d’un policier intervenu hors service n’est-elle pas un accident de service ?",
+      "question": "Quel élément fonde la compétence du Conseil d’État dans Terrier ?",
       "options": [
-        "En présence d’une faute personnelle ou d’une circonstance particulière détachant l’événement du service",
-        "Dès lors que l’intéressé n’était pas en service",
-        "Dès lors que l’intervention a eu lieu sans réquisition"
+        "Le litige concerne l’exécution d’un service public départemental",
+        "Le contrat a été conclu entre deux sociétés commerciales",
+        "Le demandeur est un agent de l’État"
       ],
       "bonne": 0,
-      "explication": "L’intervention hors service, même spontanée, est réputée accomplie en service ; seule une faute personnelle ou une circonstance particulière détachant l’événement du service fait obstacle à l’imputabilité."
+      "explication": "Le litige porte sur une activité de service public organisée par le département."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-02-06/503285"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/1903-02-06/7496"
     }
   },
   {
-    "id": "ce-2022-02-07-451318",
-    "nom": "M. D",
-    "kind": "Décision",
+    "id": "ce-1936-02-07-43321",
+    "nom": "Jamart",
+    "kind": "Arrêt",
     "court": "Conseil d’État",
     "courtShort": "CE",
-    "date": "7 février 2022",
-    "dateISO": "2022-02-07",
-    "numero": "n° 451318",
-    "matiere": "Droit des étrangers",
-    "matiereKey": "etrangers",
-    "titre": "Certificat « retraité » : les conditions du renouvellement",
-    "faits": "M. D, ressortissant algérien, a obtenu en qualité de retraité un certificat de résidence valable du 10 juin 2009 au 9 juin 2019. Le préfet de Loire-Atlantique a refusé de le renouveler. Le juge des référés du tribunal administratif de Nantes a rejeté sa demande de suspension, et M. D se pourvoit en cassation.",
-    "probleme": "Le certificat de résidence « retraité » prévu par l’accord franco-algérien est-il renouvelé de plein droit lorsque son titulaire a sa résidence habituelle en France ?",
-    "solution": "Le Conseil d’État juge que ce certificat, valable dix ans, est renouvelé de plein droit à l’étranger, sous réserve que la résidence habituelle de l’intéressé se situe toujours hors de France et que chacun des séjours effectués en France sous couvert de ce titre n’ait pas excédé une année. Le juge des référés n’a donc pas commis d’erreur de droit en écartant le moyen tiré de ce que le certificat devait être renouvelé sans condition de résidence hors de France ; son appréciation des faits, exempte de dénaturation, n’est pas censurée.",
+    "date": "7 février 1936",
+    "dateISO": "1936-02-07",
+    "numero": "n° 43321",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "Le pouvoir réglementaire des chefs de service",
+    "faits": "Le ministre des Pensions interdit au médecin Jamart l’accès aux centres de réforme, où il assistait des anciens militaires. Le médecin conteste cette interdiction devant le Conseil d’État.",
+    "probleme": "Jusqu’où un ministre peut-il limiter l’accès d’un professionnel aux locaux d’un service pour en assurer le bon fonctionnement ?",
+    "solution": "Le Conseil d’État rappelle que les ministres, comme chefs de service, peuvent prendre les mesures nécessaires au fonctionnement de l’administration. Toutefois, l’interdiction nominative, générale et sans limitation de durée prononcée contre Jamart excède ce pouvoir, faute de circonstances exceptionnelles.",
     "notions": [
       {
-        "terme": "Accord franco-algérien du 27 décembre 1968",
-        "definition": "Accord qui fixe, par dérogation au droit commun, les conditions de circulation, d’emploi et de séjour en France des ressortissants algériens."
+        "terme": "Chef de service",
+        "definition": "Autorité responsable de l’organisation et du fonctionnement d’un service administratif."
       },
       {
-        "terme": "Certificat de résidence « retraité »",
-        "definition": "Titre de séjour de dix ans délivré au ressortissant algérien qui a résidé en France sous couvert d’un certificat de résidence valable dix ans, a établi sa résidence habituelle hors de France et perçoit une pension de vieillesse française."
-      },
-      {
-        "terme": "Doute sérieux (référé-suspension)",
-        "definition": "Condition tenant à l’existence d’un moyen de nature, en l’état de l’instruction, à faire douter de la légalité de la décision attaquée."
+        "terme": "Pouvoir réglementaire",
+        "definition": "Pouvoir d’édicter des règles générales et impersonnelles dans les limites fixées par les normes supérieures."
       }
     ],
-    "portee": "La décision précise les deux conditions du renouvellement de plein droit : la résidence habituelle hors de France et des séjours en France inférieurs à un an.",
+    "portee": "Jamart consacre le pouvoir d’organisation des chefs de service, tout en soumettant ses mesures au contrôle du juge.",
     "quiz": {
-      "question": "À quelles conditions le certificat de résidence « retraité » est-il renouvelé de plein droit ?",
+      "question": "Quel pouvoir l’arrêt Jamart reconnaît-il aux ministres ?",
       "options": [
-        "Le titulaire doit résider en France et renoncer à toute activité professionnelle",
-        "Le titulaire doit conserver sa résidence habituelle hors de France et n’avoir effectué aucun séjour d’une durée supérieure à un an sous couvert du titre",
-        "Le titulaire doit justifier de dix années de résidence continue en France"
+        "Prendre les mesures nécessaires au bon fonctionnement de leurs services, dans les limites du droit",
+        "Interdire sans limite toute activité professionnelle dans un service",
+        "Écarter le contrôle du juge administratif"
       ],
-      "bonne": 1,
-      "explication": "Le renouvellement de plein droit suppose que la résidence habituelle de l’intéressé reste hors de France et que chaque séjour effectué en France sous couvert du certificat n’ait pas excédé une année."
+      "bonne": 0,
+      "explication": "Le ministre peut organiser son service, mais les restrictions individuelles doivent être justifiées et proportionnées."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2022-02-07/451318"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/1936-02-07/43321"
     }
   },
   {
@@ -2123,48 +2103,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2023-02-17-462051",
-    "nom": "M. B",
-    "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "17 février 2023",
-    "dateISO": "2023-02-17",
-    "numero": "n° 462051",
+    "id": "ce-1950-02-17-86949",
+    "nom": "Dame Lamotte",
+    "kind": "Arrêt",
+    "court": "Conseil d’État, Assemblée",
+    "courtShort": "CE, Ass.",
+    "date": "17 février 1950",
+    "dateISO": "1950-02-17",
+    "numero": "n° 86949",
     "matiere": "Droit administratif",
     "matiereKey": "administratif",
-    "titre": "Dispense de conclusions du rapporteur public : informer les parties",
-    "faits": "M. B a contesté la décision par laquelle la commission des droits et de l’autonomie des personnes handicapées de l’Essonne l’a orienté vers le milieu ordinaire du travail. Le tribunal administratif de Versailles a rejeté sa demande. Devant le Conseil d’État, il soutient que l’avis d’audience qui lui a été envoyé ne lui a pas permis de savoir si l’affaire serait dispensée de conclusions du rapporteur public.",
-    "probleme": "Le juge peut-il statuer sans conclusions du rapporteur public lorsque les parties n’ont pas été informées, dans un délai raisonnable avant l’audience, de cette dispense ?",
-    "solution": "Le Conseil d’État juge que, pour l’application de l’article R. 732-1-1 du code de justice administrative, les parties ou leurs mandataires doivent être mis en mesure de connaître, dans un délai raisonnable avant l’audience, si l’affaire sera ou non dispensée de conclusions du rapporteur public. En l’espèce, l’absence au dossier de l’avis d’audience ne permet pas de vérifier qu’il contenait cette information, et aucun autre élément n’établit que M. B en a été informé. Le jugement a donc été rendu au terme d’une procédure irrégulière et est annulé.",
+    "titre": "Le recours pour excès de pouvoir ouvert même sans texte",
+    "faits": "Une loi prévoit qu’une concession de terres ne peut faire l’objet d’aucun recours. Dame Lamotte demande néanmoins au Conseil d’État l’annulation de la concession.",
+    "probleme": "Une formule législative générale excluant « tout recours » supprime-t-elle nécessairement le recours pour excès de pouvoir ?",
+    "solution": "Le Conseil d’État juge que le recours pour excès de pouvoir est ouvert, même sans texte, contre tout acte administratif. La loi ne l’a pas écarté de manière suffisamment explicite.",
     "notions": [
       {
-        "terme": "Rapporteur public",
-        "definition": "Magistrat indépendant qui expose à l’audience son opinion sur l’affaire et les questions de droit qu’elle pose."
+        "terme": "Recours pour excès de pouvoir",
+        "definition": "Recours visant à obtenir l’annulation d’un acte administratif illégal."
       },
       {
-        "terme": "Dispense de conclusions",
-        "definition": "Faculté pour le juge, dans certaines matières dont les prestations sociales, de statuer sans les conclusions du rapporteur public."
-      },
-      {
-        "terme": "Privation d’une garantie",
-        "definition": "Irrégularité de procédure qui a privé une partie d’une garantie essentielle prévue par les textes et justifie l’annulation du jugement."
+        "terme": "Principe général du droit",
+        "definition": "Règle jurisprudentielle que l’administration doit respecter, même sans texte législatif exprès."
       }
     ],
-    "portee": "La décision rappelle que la dispense de conclusions, lorsqu’elle est possible, doit être portée à la connaissance des parties avant l’audience : à défaut, le jugement encourt l’annulation.",
+    "portee": "L’arrêt garantit un recours juridictionnel de principe contre les actes administratifs.",
     "quiz": {
-      "question": "Quand l’affaire peut-elle être dispensée de conclusions du rapporteur public ?",
+      "question": "Quelle règle centrale ressort de l’arrêt Dame Lamotte ?",
       "options": [
-        "À condition que les parties soient mises en mesure de connaître, dans un délai raisonnable avant l’audience, que l’affaire sera ou non dispensée de conclusions",
-        "À condition que le juge ait recueilli l’accord écrit de toutes les parties",
-        "À condition que l’affaire ne pose aucune question de droit nouvelle"
+        "Le recours pour excès de pouvoir est ouvert même sans texte contre tout acte administratif",
+        "Toute décision administrative est insusceptible de recours",
+        "Un recours n’est recevable qu’avec l’accord de l’administration"
       ],
       "bonne": 0,
-      "explication": "Les parties doivent savoir, dans un délai raisonnable avant l’audience, si l’affaire sera ou non dispensée de conclusions ; le seul dépôt d’un avis d’audience incomplet ne suffit pas."
+      "explication": "Le recours pour excès de pouvoir demeure ouvert, sauf exclusion législative explicite."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2023-02-17/462051"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/1950-02-17/86949"
     }
   },
   {
@@ -2348,48 +2324,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2024-02-22-473868",
-    "nom": "Mme A",
+    "id": "ce-2007-02-22-264541",
+    "nom": "APREI",
     "kind": "Décision",
     "court": "Conseil d’État",
     "courtShort": "CE",
-    "date": "22 février 2024",
-    "dateISO": "2024-02-22",
-    "numero": "n° 473868",
+    "date": "22 février 2007",
+    "dateISO": "2007-02-22",
+    "numero": "n° 264541",
     "matiere": "Droit administratif",
     "matiereKey": "administratif",
-    "titre": "Requête dématérialisée : le juge ne peut viser un texte abrogé",
-    "faits": "Mme A, de nationalité turque, a contesté l’arrêté du préfet de l’Essonne du 18 novembre 2021 portant refus de séjour, obligation de quitter le territoire français et fixation du pays de destination. Le tribunal administratif de Versailles a rejeté sa demande. Le président de la première chambre de la cour administrative d’appel de Versailles a ensuite rejeté son appel comme irrecevable, en se fondant sur l’article R. 414-3 du code de justice administrative, qui impose que chaque pièce soit transmise par un fichier distinct.",
-    "probleme": "Le juge peut-il rejeter une requête d’appel comme irrecevable en se fondant sur une version de l’article R. 414-3 du code de justice administrative qui n’était plus en vigueur ?",
-    "solution": "Le Conseil d’État juge que les dispositions de l’article R. 414-3 du code de justice administrative ont été remplacées par celles de l’article R. 414-5, issues du décret du 9 octobre 2020 relatif à l’utilisation des téléprocédures, entrées en vigueur le 1er janvier 2021. Elles n’étaient donc plus applicables à la date d’introduction de la requête d’appel de Mme A. En se fondant sur une version du texte qui n’était plus en vigueur, le président de la première chambre de la cour a commis une erreur de droit ; son ordonnance est annulée et l’affaire lui est renvoyée.",
+    "titre": "Une personne privée peut-elle gérer un service public ?",
+    "faits": "Une association privée gère un établissement d’aide par le travail. La question se pose de savoir si cette activité constitue un service public et entraîne des obligations de communication de documents.",
+    "probleme": "À quelles conditions une activité exercée par une personne privée peut-elle être qualifiée de service public ?",
+    "solution": "Le Conseil d’État rappelle qu’une personne privée peut gérer un service public. Il recherche notamment l’intention de la personne publique, les conditions de création et de fonctionnement de l’activité, les obligations imposées et le contrôle exercé.",
     "notions": [
       {
-        "terme": "Téléprocédure",
-        "definition": "Procédure de transmission des écritures et des pièces par voie électronique devant les juridictions administratives."
+        "terme": "Personne privée",
+        "definition": "Personne physique ou morale de droit privé, distincte d’une personne publique."
       },
       {
-        "terme": "Article R. 414-5 du code de justice administrative",
-        "definition": "Disposition, en vigueur depuis le 1er janvier 2021, qui impose au requérant de transmettre chaque pièce par un fichier distinct, à peine d’irrecevabilité de sa requête."
-      },
-      {
-        "terme": "Erreur de droit",
-        "definition": "Vice de la décision juridictionnelle consistant, pour le juge, à appliquer un texte inapplicable ou à en méconnaître le sens et la portée."
+        "terme": "Service public",
+        "definition": "Activité d’intérêt général assumée ou contrôlée par une personne publique, y compris lorsqu’elle est confiée à un organisme privé."
       }
     ],
-    "portee": "La décision rappelle que la recevabilité de la requête s’apprécie au regard du texte en vigueur à la date de son introduction : viser un article abrogé ou remplacé entache la décision d’irrecevabilité d’une erreur de droit.",
+    "portee": "APREI précise les critères de qualification d’un service public géré par une personne privée.",
     "quiz": {
-      "question": "Pourquoi l’ordonnance d’irrecevabilité a-t-elle été annulée ?",
+      "question": "La gestion d’un service public est-elle réservée aux personnes publiques ?",
       "options": [
-        "Parce que Mme A avait transmis ses pièces dans le délai d’appel",
-        "Parce que le président de la chambre n’était pas compétent pour rejeter un appel par ordonnance",
-        "Parce que le juge s’est fondé sur l’article R. 414-3 du code de justice administrative, remplacé par l’article R. 414-5 depuis le 1er janvier 2021"
+        "Non, une personne privée peut aussi en être chargée",
+        "Oui, sans exception",
+        "Oui, sauf si l’activité est rémunérée"
       ],
-      "bonne": 2,
-      "explication": "À la date de la requête d’appel, l’article R. 414-3 n’était plus en vigueur ; en statuant sur son fondement, le juge a commis une erreur de droit."
+      "bonne": 0,
+      "explication": "Une personne privée peut gérer un service public si les critères dégagés par la jurisprudence sont réunis."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2024-02-22/473868"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/2007-02-22/264541"
     }
   },
   {
@@ -2843,48 +2815,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2026-03-04-510858",
-    "nom": "Haut-commissaire de la République en Polynésie française",
-    "kind": "Avis",
+    "id": "ce-1910-03-04-29373",
+    "nom": "Thérond",
+    "kind": "Arrêt",
     "court": "Conseil d’État",
     "courtShort": "CE",
-    "date": "4 mars 2026",
-    "dateISO": "2026-03-04",
-    "numero": "n° 510858",
+    "date": "4 mars 1910",
+    "dateISO": "1910-03-04",
+    "numero": "n° 29373",
     "matiere": "Droit administratif",
     "matiereKey": "administratif",
-    "titre": "Mouillage des navires en Polynésie : le partage des compétences",
-    "faits": "Le tribunal administratif de la Polynésie française est saisi par le haut-commissaire de la République d’un déféré contre un arrêté du conseil des ministres de la Polynésie réglementant le mouillage et le stationnement des navires aux abords de l’île de Raivavae, en tant qu’il institue un point de mouillage en mer territoriale. Sur le fondement de l’article 174 de la loi organique du 27 février 2004, il transmet au Conseil d’État la question de la répartition des compétences.",
-    "probleme": "Dans les eaux territoriales de la Polynésie française, quelle autorité est compétente pour réglementer le mouillage et le stationnement des navires ?",
-    "solution": "Le Conseil d’État répond que l’État détient une compétence exclusive en matière de police et de sécurité de la circulation maritime dans toutes les eaux où s’exerce sa souveraineté ou sa juridiction, y compris les eaux territoriales ; dans les eaux intérieures, la Polynésie française peut réglementer la circulation et la navigation. Dans les eaux territoriales, la Polynésie est compétente pour édicter, lorsqu’elles poursuivent une finalité de protection de l’environnement ou de gestion et de conservation du domaine public maritime, des règles fixant les conditions de déplacement, de mouillage ou de stationnement des navires. Ces mesures ne peuvent toutefois faire obstacle à celles prises par l’État au titre de la police de la navigation maritime.",
+    "titre": "Contrat communal et exécution d’un service public",
+    "faits": "La ville de Montpellier confie à M. Thérond la capture des animaux errants et l’enlèvement des animaux morts. Un désaccord survient sur l’exécution et la rémunération de cette mission.",
+    "probleme": "Le contrat conclu par une commune pour répondre à un besoin d’intérêt général relève-t-il du juge administratif ?",
+    "solution": "Le Conseil d’État rattache le contrat à l’exécution d’un service public communal et se reconnaît compétent pour trancher le litige.",
     "notions": [
       {
-        "terme": "Eaux intérieures",
-        "definition": "Eaux maritimes situées en deçà de la ligne de base, sur lesquelles l’État côtier exerce sa pleine souveraineté."
+        "terme": "Contrat administratif",
+        "definition": "Contrat soumis au droit administratif en raison notamment de son objet, de ses clauses ou de la qualité des parties."
       },
       {
-        "terme": "Mer territoriale",
-        "definition": "Espace maritime s’étendant jusqu’à douze milles marins à partir de la ligne de base, où l’État côtier exerce des compétences encadrées par le droit international."
-      },
-      {
-        "terme": "Compétence d’attribution",
-        "definition": "Répartition des matières entre l’État, la Polynésie française et les communes, fixée par la loi organique statutaire."
+        "terme": "Service public communal",
+        "definition": "Activité d’intérêt général organisée ou prise en charge par une commune."
       }
     ],
-    "portee": "L’avis éclaire le partage : la compétence suit la finalité de la mesure (environnement et domaine public pour la Polynésie, police maritime pour l’État), la Polynésie pouvant encadrer le mouillage en mer territoriale à des fins environnementales.",
+    "portee": "Thérond illustre le lien entre l’exécution d’un service public local et la qualification administrative du contrat.",
     "quiz": {
-      "question": "À quelles conditions la Polynésie française peut-elle réglementer le mouillage des navires dans les eaux territoriales ?",
+      "question": "Pourquoi le contrat Thérond relève-t-il du juge administratif ?",
       "options": [
-        "Jamais : la police de la circulation maritime est une compétence exclusive de l’État sur toutes les eaux",
-        "Lorsque la réglementation poursuit une finalité de protection de l’environnement ou de gestion du domaine public maritime",
-        "Uniquement dans les eaux intérieures"
+        "Il confie une mission liée à un service public communal",
+        "Il concerne exclusivement deux personnes privées",
+        "Il porte sur un bail d’habitation ordinaire"
       ],
-      "bonne": 1,
-      "explication": "Dans les eaux territoriales, la compétence de la Polynésie en matière d’environnement et de domaine public maritime lui permet d’encadrer le mouillage, sans faire obstacle aux mesures de police prises par l’État."
+      "bonne": 0,
+      "explication": "Le contrat porte sur une mission d’intérêt général organisée par la commune."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-03-04/510858"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/1910-03-04/29373"
     }
   },
   {
@@ -3068,48 +3036,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2023-03-09-464346",
-    "nom": "Mme A B",
-    "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "9 mars 2023",
-    "dateISO": "2023-03-09",
-    "numero": "n° 464346",
-    "matiere": "Protection sociale",
-    "matiereKey": "social",
-    "titre": "Cumul de l’allocation de solidarité spécifique avec un emploi",
-    "faits": "Mme B forme opposition devant le tribunal administratif de Grenoble à une contrainte émise par Pôle emploi le 11 janvier 2021 pour le recouvrement d’un indu d’allocation de solidarité spécifique de 12 887,65 euros. Le tribunal rejette sa demande en jugeant qu’elle ne pouvait plus cumuler cette allocation avec les revenus de son activité professionnelle à compter d’août 2014, dès lors qu’elle avait atteint le plafond de 750 heures d’activité.",
-    "probleme": "Le bénéficiaire de l’allocation de solidarité spécifique qui reprend une activité professionnelle perd-il le bénéfice du cumul dès qu’il atteint 750 heures d’activité, avant même le douzième mois d’exercice ?",
-    "solution": "Les articles R. 5425-4 et R. 5425-5 du code du travail permettent de cumuler l’allocation avec les revenus d’une activité professionnelle de façon totale pendant les trois premiers mois, puis de façon partielle au moins jusqu’au douzième mois. Le bénéfice de ces dispositions est maintenu au-delà du douzième mois lorsque le total des heures d’activité n’atteint pas 750 heures, et jusqu’à ce que ce plafond soit atteint. En jugeant que le cumul cessait dès août 2014, alors que Mme B n’avait pas encore atteint son douzième mois d’activité, le tribunal a commis une erreur de droit. Le jugement est annulé et l’affaire lui est renvoyée.",
+    "id": "cjce-1978-03-09-106-77",
+    "nom": "Simmenthal",
+    "kind": "Arrêt",
+    "court": "Cour de justice des Communautés européennes",
+    "courtShort": "CJCE",
+    "date": "9 mars 1978",
+    "dateISO": "1978-03-09",
+    "numero": "aff. 106/77",
+    "matiere": "Droit européen",
+    "matiereKey": "europeen",
+    "titre": "Le juge national écarte la loi contraire au droit de l’Union",
+    "faits": "Une société conteste des frais sanitaires perçus lors de l’importation de viande en Italie. Une loi nationale postérieure prévoit un régime incompatible avec le droit communautaire applicable.",
+    "probleme": "Le juge national doit-il attendre l’abrogation ou l’invalidation d’une loi nationale contraire au droit communautaire ?",
+    "solution": "La Cour juge que le juge national doit assurer immédiatement le plein effet du droit communautaire et laisser inappliquée toute disposition nationale contraire, même postérieure.",
     "notions": [
       {
-        "terme": "Allocation de solidarité spécifique",
-        "definition": "Allocation versée par Pôle emploi aux travailleurs privés d’emploi qui ont épuisé leurs droits à l’allocation d’assurance et remplissent des conditions d’activité et de ressources."
+        "terme": "Primauté",
+        "definition": "Principe selon lequel le droit de l’Union applicable prévaut sur les règles nationales incompatibles."
       },
       {
-        "terme": "Cumul emploi-allocation",
-        "definition": "Possibilité de percevoir une allocation de chômage tout en tirant des revenus d’une activité professionnelle reprise, dans des limites de durée et de montant."
-      },
-      {
-        "terme": "Indu",
-        "definition": "Somme versée à tort par un organisme social, que celui-ci peut réclamer à son bénéficiaire."
+        "terme": "Juge national",
+        "definition": "Juridiction d’un État membre chargée d’appliquer le droit de l’Union dans les litiges dont elle est saisie."
       }
     ],
-    "portee": "La décision précise l’ordre des limites au cumul : le plafond de 750 heures ne met fin au dispositif qu’après le douzième mois d’activité, et non avant.",
+    "portee": "Simmenthal précise que chaque juge national doit garantir l’effectivité du droit de l’Union dans son litige.",
     "quiz": {
-      "question": "À partir de quand le plafond de 750 heures d’activité fait-il obstacle au cumul de l’allocation de solidarité spécifique avec les revenus d’activité ?",
+      "question": "Que doit faire le juge national face à une loi incompatible avec une règle de l’Union applicable ?",
       "options": [
-        "Dès le premier mois d’activité professionnelle",
-        "À l’issue des trois premiers mois d’activité",
-        "Seulement après le douzième mois d’activité, s’il est alors atteint"
+        "Laisser la loi inappliquée dans le litige",
+        "Attendre obligatoirement que le Parlement l’abroge",
+        "Saisir systématiquement la Cour de justice avant de statuer"
       ],
-      "bonne": 2,
-      "explication": "Le cumul est total pendant trois mois, puis partiel au moins jusqu’au douzième mois ; le plafond de 750 heures ne joue qu’au-delà de cette période, jusqu’à ce qu’il soit atteint."
+      "bonne": 0,
+      "explication": "Le juge doit assurer immédiatement le plein effet du droit de l’Union."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2023-03-09/464346"
+      "label": "Texte intégral — EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:61977CJ0106"
     }
   },
   {
@@ -3743,48 +3707,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2022-03-24-449826",
-    "nom": "Commune de Toulouse",
+    "id": "ce-2006-03-24-288460",
+    "nom": "Société KPMG",
     "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "24 mars 2022",
-    "dateISO": "2022-03-24",
-    "numero": "n° 449826",
-    "matiere": "Commande publique",
-    "matiereKey": "commande",
-    "titre": "Musée confié à une association : une délégation de service public",
-    "faits": "Après avoir créé en 1978 un musée de la photographie à la galerie du Château d’eau, la commune de Toulouse en confie l’exploitation à l’association PACE à compter de 1985, par une succession de conventions. L’association est placée en redressement judiciaire en 2020. Le juge commissaire du tribunal judiciaire de Toulouse sursoit à statuer sur la revendication des fonds photographiques par la commune et l’invite à saisir le juge administratif de questions préjudicielles. Le tribunal administratif qualifie les premières conventions de marchés publics et les suivantes de conventions de subvention.",
-    "probleme": "Des conventions par lesquelles une commune confie à une association l’exploitation de son musée, en contrepartie de soutiens financiers, constituent-elles des délégations de service public et les fonds constitués sont-ils des biens de retour ?",
-    "solution": "La qualification de délégation de service public suppose que la collectivité confie la gestion d’un service public à un opérateur qui supporte un risque lié à l’exploitation. En l’espèce, l’association a toujours conservé un risque d’exploitation, son équilibre financier n’étant pas garanti par les sommes versées par la commune, et elle a subi des pertes ayant conduit à son redressement judiciaire. Les conventions ont eu pour objet de lui confier l’exploitation du musée sous le contrôle de la commune : ce sont des délégations de service public. Les fonds photographique et documentaire, constitués pour les besoins de l’exploitation du musée, sont nécessaires au fonctionnement du service public : ce sont des biens de retour, qui sont et demeurent la propriété de la commune.",
+    "court": "Conseil d’État, Assemblée",
+    "courtShort": "CE, Ass.",
+    "date": "24 mars 2006",
+    "dateISO": "2006-03-24",
+    "numero": "n° 288460",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "Sécurité juridique : prévoir des mesures transitoires",
+    "faits": "Une nouvelle réglementation modifie les conditions applicables aux intermédiaires d’assurance. Des professionnels contestent son application immédiate à des situations en cours.",
+    "probleme": "Le principe de sécurité juridique peut-il obliger le pouvoir réglementaire à prévoir une période de transition ?",
+    "solution": "Le Conseil d’État consacre le principe de sécurité juridique et juge que des mesures transitoires sont nécessaires lorsque l’application immédiate de nouvelles règles porterait une atteinte excessive aux situations en cours.",
     "notions": [
       {
-        "terme": "Délégation de service public",
-        "definition": "Contrat par lequel une collectivité confie la gestion d’un service public à un opérateur économique qui supporte un risque lié à l’exploitation."
+        "terme": "Sécurité juridique",
+        "definition": "Exigence de prévisibilité et de stabilité raisonnable des règles de droit."
       },
       {
-        "terme": "Biens de retour",
-        "definition": "Biens nécessaires au fonctionnement du service public, qui deviennent ou demeurent la propriété de la personne publique à la fin de la convention."
-      },
-      {
-        "terme": "Risque d’exploitation",
-        "definition": "Aléa économique supporté par le cocontractant de la collectivité, dont l’existence distingue la délégation de service public d’un marché public."
+        "terme": "Mesures transitoires",
+        "definition": "Dispositions qui aménagent le passage d’un ancien régime juridique à un nouveau."
       }
     ],
-    "portee": "La décision précise le critère du risque d’exploitation, même lorsque la collectivité finance largement le service, et fait produire au contrat ses conséquences patrimoniales : les collections sont des biens de retour.",
+    "portee": "KPMG impose au pouvoir réglementaire d’anticiper les effets excessifs d’un changement immédiat de réglementation.",
     "quiz": {
-      "question": "Quel critère a permis de qualifier les conventions de délégation de service public plutôt que de marché public ou de subvention ?",
+      "question": "Quand des mesures transitoires peuvent-elles être nécessaires ?",
       "options": [
-        "Le montant élevé des subventions versées par la commune",
-        "La durée des conventions, supérieure à trente ans",
-        "Le fait que l’association supportait le risque lié à l’exploitation du musée"
+        "Lorsque l’application immédiate d’une nouvelle règle porte une atteinte excessive aux situations en cours",
+        "À chaque modification d’un règlement",
+        "Uniquement si le Parlement le demande"
       ],
-      "bonne": 2,
-      "explication": "La délégation de service public se caractérise par le transfert d’un risque d’exploitation à l’opérateur ; l’association supportait ce risque, la commune ne garantissant pas son équilibre financier."
+      "bonne": 0,
+      "explication": "La sécurité juridique peut exiger une transition adaptée à la situation des personnes concernées."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2022-03-24/449826"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/2006-03-24/288460"
     }
   },
   {
@@ -3968,48 +3928,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2024-03-29-471368",
-    "nom": "Société LD Attribution",
-    "kind": "Décision",
+    "id": "ce-1901-03-29-94580",
+    "nom": "Casanova",
+    "kind": "Arrêt",
     "court": "Conseil d’État",
     "courtShort": "CE",
-    "date": "29 mars 2024",
-    "dateISO": "2024-03-29",
-    "numero": "n° 471368",
-    "matiere": "Droit fiscal",
-    "matiereKey": "fiscal",
-    "titre": "Permis transféré : la taxe d’aménagement due dans les 36 mois",
-    "faits": "Un permis de construire délivré en 2012 à la société Golf Pro Invest a été transféré en 2013 à la société LD Attribution. Les titres de perception de la taxe d’aménagement émis en 2015 au nom du titulaire initial ayant été annulés en octobre 2015 et les sommes restituées, l’administration a émis en décembre 2016 de nouveaux titres à l’encontre de la société LD Attribution. Celle-ci, représentée par ses liquidateurs, conteste ces titres en soutenant que le délai de reprise de l’article L. 331-21 du code de l’urbanisme était expiré.",
-    "probleme": "En cas de transfert d’un permis de construire, les nouveaux titres de perception de la taxe d’aménagement émis au nom du nouveau titulaire sont-ils soumis au délai de reprise de l’article L. 331-21 du code de l’urbanisme ou au délai de l’article L. 331-26 ?",
-    "solution": "L’article L. 331-26 du code de l’urbanisme prévoit qu’en cas de transfert total de l’autorisation, le redevable est le nouveau titulaire, qu’un titre d’annulation est émis au profit du redevable initial et que de nouveaux titres sont émis à l’encontre du ou des nouveaux titulaires dans les trente-six mois suivant l’émission du titre d’annulation. Ce délai spécial, issu de la loi du 29 décembre 2014, régissait en l’espèce l’émission des nouveaux titres, intervenue le 8 décembre 2016, moins de trente-six mois après le titre d’annulation du 26 octobre 2015. Le délai de l’article L. 331-21 ne s’applique qu’aux titres initiaux. Le pourvoi est rejeté.",
+    "date": "29 mars 1901",
+    "dateISO": "1901-03-29",
+    "numero": "n° 94580",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "Le contribuable communal peut contester une dépense locale",
+    "faits": "Un contribuable de la commune de L… conteste une délibération municipale qui engage des dépenses au profit d’un médecin. Il soutient que la dépense porte atteinte aux intérêts financiers de la commune.",
+    "probleme": "Un contribuable communal peut-il agir contre une décision qui entraîne une dépense pour la commune ?",
+    "solution": "Le Conseil d’État admet qu’un contribuable communal justifiant d’un intérêt suffisant peut demander l’annulation d’une décision ayant des conséquences sur les finances de la commune.",
     "notions": [
       {
-        "terme": "Droit de reprise",
-        "definition": "Délai pendant lequel l’administration fiscale peut établir ou rectifier une imposition, fixé à l’article L. 331-21 pour la taxe d’aménagement."
+        "terme": "Intérêt à agir",
+        "definition": "Lien suffisamment direct entre le requérant et l’acte contesté, nécessaire pour saisir le juge."
       },
       {
-        "terme": "Transfert du permis de construire",
-        "definition": "Opération par laquelle le bénéficiaire d’un permis le cède à un tiers, qui devient redevable des taxes attachées à l’autorisation."
-      },
-      {
-        "terme": "Titre d’annulation",
-        "definition": "Acte par lequel l’administration annule un titre de perception initial et ouvre la voie à l’émission de nouveaux titres."
+        "terme": "Contribuable communal",
+        "definition": "Personne qui contribue aux finances d’une commune par les impositions locales."
       }
     ],
-    "portee": "La décision distingue le délai de reprise applicable aux titres initiaux du délai spécial de 36 mois ouvert par l’annulation des titres initiaux en cas de transfert du permis.",
+    "portee": "Casanova ouvre une voie de recours aux contribuables locaux pour défendre les finances de leur collectivité.",
     "quiz": {
-      "question": "Quel délai encadre l’émission de nouveaux titres de taxe d’aménagement à l’encontre du bénéficiaire d’un permis transféré ?",
+      "question": "Quel intérêt peut permettre au contribuable communal d’agir ?",
       "options": [
-        "Le délai de reprise de l’article L. 331-21, qui court à compter de la délivrance du permis initial",
-        "Un délai de trente-six mois suivant l’émission du titre d’annulation",
-        "Un délai de quatre mois suivant le transfert du permis"
+        "L’incidence de la décision contestée sur les finances de la commune",
+        "Un désaccord politique sans lien avec la commune",
+        "La seule qualité d’électeur national"
       ],
-      "bonne": 1,
-      "explication": "L’article L. 331-26 prévoit que les nouveaux titres sont émis dans les trente-six mois suivant l’émission du titre d’annulation ; le délai de l’article L. 331-21 ne vaut que pour les titres initiaux."
+      "bonne": 0,
+      "explication": "Le contribuable doit justifier d’un intérêt lié aux finances communales."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2024-03-29/471368"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/1901-03-29/94580"
     }
   },
   {
@@ -4238,48 +4194,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2023-04-04-460754",
-    "nom": "Société Distribution Casino France",
+    "id": "ce-2014-04-04-358994",
+    "nom": "Département de Tarn-et-Garonne",
     "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "4 avril 2023",
-    "dateISO": "2023-04-04",
-    "numero": "n° 460754",
-    "matiere": "Urbanisme et aménagement",
-    "matiereKey": "urbanisme",
-    "titre": "Permis commercial : la cristallisation des moyens s’applique",
-    "faits": "Le maire de Nice a délivré à la société JPM Alimentation un permis de construire valant autorisation d’exploitation commerciale pour un ensemble commercial de 2 284 m² comprenant un supermarché. La société Distribution Casino France, concurrente, en demande l’annulation en tant que le permis vaut autorisation commerciale. Elle reproche à la cour administrative d’appel d’avoir écarté comme irrecevable, en application de l’article R. 600-5 du code de l’urbanisme, un moyen soulevé après le délai de deux mois, et d’avoir validé l’avis de la commission nationale malgré une étude de flux incomplète.",
-    "probleme": "Les règles de cristallisation des moyens applicables aux recours contre les permis de construire valent-elles aussi lorsque le recours ne critique que la partie du permis tenant lieu d’autorisation d’exploitation commerciale ?",
-    "solution": "Oui. L’article L. 600-13 du code de l’urbanisme rend les dispositions du livre VI applicables aux recours formés contre les permis qui tiennent lieu d’autorisation au titre d’une autre législation. La cristallisation des moyens prévue à l’article R. 600-5 s’applique donc au recours contre un permis valant autorisation d’exploitation commerciale, même s’il ne conteste que ce volet : la requérante ne pouvait soulever un moyen nouveau après le délai de deux mois suivant la communication du premier mémoire en défense. Par ailleurs, l’absence de prise en compte des flux estivaux dans l’étude n’a pas empêché la commission nationale de se prononcer de manière éclairée, s’agissant d’un ensemble destiné à une clientèle de proximité.",
+    "court": "Conseil d’État, Assemblée",
+    "courtShort": "CE, Ass.",
+    "date": "4 avril 2014",
+    "dateISO": "2014-04-04",
+    "numero": "n° 358994",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "Les tiers peuvent contester la validité d’un contrat public",
+    "faits": "Un département conclut un contrat avec une société. Un tiers estime que la passation ou les clauses du contrat lèsent ses intérêts et demande au juge d’en contrôler la validité.",
+    "probleme": "Un tiers lésé peut-il saisir directement le juge du contrat pour contester sa validité ?",
+    "solution": "Le Conseil d’État ouvre aux tiers susceptibles d’être lésés de façon suffisamment directe et certaine un recours de pleine juridiction contre le contrat ou certaines de ses clauses.",
     "notions": [
       {
-        "terme": "Autorisation d’exploitation commerciale",
-        "definition": "Autorisation administrative requise pour certains projets commerciaux, délivrée après avis de la commission départementale ou nationale d’aménagement commercial."
+        "terme": "Recours de pleine juridiction",
+        "definition": "Recours donnant au juge des pouvoirs étendus, notamment pour maintenir, modifier, résilier ou annuler un contrat."
       },
       {
-        "terme": "Cristallisation des moyens",
-        "definition": "Règle interdisant aux parties, dans le contentieux de l’urbanisme, d’invoquer des moyens nouveaux après un délai de deux mois à compter de la communication du premier mémoire en défense."
-      },
-      {
-        "terme": "Permis de construire valant autorisation",
-        "definition": "Permis qui, lorsque le projet est soumis à une autre autorisation, tient lieu de celle-ci une fois l’avis favorable obtenu."
+        "terme": "Tiers au contrat",
+        "definition": "Personne qui n’est pas partie au contrat mais dont les intérêts peuvent être lésés par sa passation ou ses clauses."
       }
     ],
-    "portee": "La décision sécurise le contentieux des projets commerciaux : les moyens dirigés contre le volet commercial d’un permis doivent être soulevés dans le délai de cristallisation, comme pour le volet urbanisme.",
+    "portee": "La décision réorganise le contentieux des contrats administratifs en ouvrant une voie de recours directe aux tiers lésés.",
     "quiz": {
-      "question": "Quelle règle la cour administrative d’appel a-t-elle appliquée au moyen soulevé tardivement par la société concurrente ?",
+      "question": "Quel tiers peut contester directement un contrat administratif ?",
       "options": [
-        "Celle de la prescription quadriennale des créances publiques",
-        "Celle de la cristallisation des moyens prévue par le code de l’urbanisme",
-        "Celle de l’épuisement des recours administratifs préalables obligatoires"
+        "Celui qui justifie d’une atteinte suffisamment directe et certaine à ses intérêts",
+        "Toute personne, sans condition d’intérêt",
+        "Uniquement une partie signataire du contrat"
       ],
-      "bonne": 1,
-      "explication": "Le livre VI du code de l’urbanisme s’applique aussi au permis valant autorisation commerciale : les moyens nouveaux sont irrecevables après le délai de deux mois prévu à l’article R. 600-5."
+      "bonne": 0,
+      "explication": "Le recours est ouvert aux tiers susceptibles d’être lésés de manière suffisamment directe et certaine."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2023-04-04/460754"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/2014-04-04/358994"
     }
   },
   {
@@ -4958,48 +4910,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2023-04-20-458602",
-    "nom": "Association Pupu Here Ai’a Te Nunaa Ia’ora",
-    "kind": "Décision",
+    "id": "ce-1956-04-20-98637",
+    "nom": "Époux Bertin",
+    "kind": "Arrêt",
     "court": "Conseil d’État",
     "courtShort": "CE",
-    "date": "20 avril 2023",
-    "dateISO": "2023-04-20",
-    "numero": "n° 458602",
-    "matiere": "Libertés publiques",
-    "matiereKey": "liberte",
-    "titre": "Dissolution d’une association : une demande d’abrogation sans objet",
-    "faits": "L’association Pupu Here Ai’a Te Nunaa Ia’ora a demandé au Président de la République d’abroger le décret du 5 novembre 1963 qui avait dissous le parti dit Rassemblement Démocratique des Populations Tahitiennes. En l’absence de réponse, elle a demandé au Conseil d’État l’annulation du refus implicite et une injonction d’abrogation.",
-    "probleme": "Le refus d’abroger un décret de dissolution d’un parti politique, pris en 1963, peut-il être contesté devant le juge administratif ?",
-    "solution": "Il appartient à l’autorité administrative d’abroger un acte non réglementaire qui n’a pas créé de droits mais continue de produire effet, lorsqu’il est devenu illégal en raison d’un changement dans les circonstances de droit ou de fait postérieur à son édiction. Toutefois, un décret prononçant la dissolution d’une association ou d’un groupement de fait, pris sur le fondement de la loi du 10 janvier 1936, aujourd’hui à l’article L. 212-1 du code de la sécurité intérieure, produit tous ses effets directs dès son entrée en vigueur. Une demande tendant à son abrogation ultérieure est donc sans objet, alors même que la participation au maintien ou à la reconstitution de l’association dissoute constitue un délit. La dissolution ayant produit tous ses effets avant l’introduction de la requête, celle-ci est irrecevable.",
+    "date": "20 avril 1956",
+    "dateISO": "1956-04-20",
+    "numero": "n° 98637",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "Le contrat confiant l’exécution même du service public",
+    "faits": "Les époux Bertin s’engagent à nourrir des ressortissants soviétiques hébergés dans un centre de rapatriement. L’administration refuse de leur verser la somme prévue au contrat.",
+    "probleme": "Un contrat conclu avec une personne publique est-il administratif lorsqu’il confie au cocontractant l’exécution même du service public ?",
+    "solution": "Le Conseil d’État juge que le contrat est administratif parce qu’il a pour objet de confier aux époux Bertin l’exécution même du service public de rapatriement.",
     "notions": [
       {
-        "terme": "Abrogation d’un acte administratif",
-        "definition": "Disparition pour l’avenir d’un acte administratif, décidée par l’administration ou prononcée par le juge."
+        "terme": "Contrat administratif",
+        "definition": "Contrat soumis au droit administratif selon les critères tenant notamment à son objet ou à ses clauses."
       },
       {
-        "terme": "Acte non créateur de droits",
-        "definition": "Décision administrative qui ne confère pas de droits à ses destinataires et peut, à ce titre, être retirée ou abrogée dans certains cas."
-      },
-      {
-        "terme": "Dissolution d’une association",
-        "definition": "Mesure prononcée par décret en conseil des ministres à l’encontre des groupes de combat, milices privées ou groupements visés par la loi du 10 janvier 1936."
+        "terme": "Exécution du service public",
+        "definition": "Participation directe du cocontractant à la réalisation de la mission de service public."
       }
     ],
-    "portee": "La décision distingue les actes qui continuent de produire effet, qui doivent parfois être abrogés, et les décrets de dissolution qui épuisent leurs effets immédiatement : leur abrogation ultérieure est sans objet et le refus ne peut être contesté.",
+    "portee": "Époux Bertin confirme qu’un contrat peut être administratif en raison de son objet, sans qu’une clause exorbitante soit nécessaire.",
     "quiz": {
-      "question": "Pourquoi la demande d’abrogation du décret de dissolution du 5 novembre 1963 est-elle sans objet ?",
+      "question": "Pourquoi le contrat des époux Bertin est-il administratif ?",
       "options": [
-        "Parce que le décret a été implicitement abrogé par la loi du 10 janvier 1936",
-        "Parce que la dissolution a produit tous ses effets directs dès son entrée en vigueur",
-        "Parce que le Président de la République n’est jamais tenu d’abroger un décret"
+        "Il leur confie l’exécution même du service public",
+        "Il prévoit nécessairement une clause exorbitante",
+        "Il a été signé par deux personnes privées"
       ],
-      "bonne": 1,
-      "explication": "Un décret de dissolution produit tous ses effets dès son entrée en vigueur ; une demande d’abrogation présentée ensuite est sans objet, ce qui rend la requête irrecevable."
+      "bonne": 0,
+      "explication": "Le critère déterminant est l’objet du contrat : participer à l’exécution même du service public."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2023-04-20/458602"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/1956-04-20/98637"
     }
   },
   {
@@ -5543,48 +5491,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2023-05-03-438248",
-    "nom": "M. B A",
-    "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "3 mai 2023",
-    "dateISO": "2023-05-03",
-    "numero": "n° 438248",
-    "matiere": "Fonction publique",
-    "matiereKey": "fonctionpublique",
-    "titre": "Révocation pour des faits antérieurs au recrutement",
-    "faits": "Recruté en 2012 par le département de la Seine-Saint-Denis, M. A a fait l’objet en 2017 d’une révocation fondée sur ses antécédents judiciaires et sur la consultation irrégulière d’un dossier. Le tribunal administratif de Montreuil a annulé la sanction ; la cour administrative d’appel de Versailles, jugeant que l’administration aurait pris la même décision au vu des seuls antécédents judiciaires, a rejeté sa demande.",
-    "probleme": "L’administration peut-elle révoquer un fonctionnaire à raison de faits antérieurs à sa nomination, et à quelles conditions le juge contrôle-t-il cette sanction ?",
-    "solution": "Lorsque l’administration estime que des faits antérieurs à la nomination d’un fonctionnaire, mais portés ultérieurement à sa connaissance, révèlent, par leur nature et en dépit de leur ancienneté, une incompatibilité avec le maintien de l’intéressé dans la fonction publique, il lui revient, sous le contrôle du juge de l’excès de pouvoir, d’engager une procédure disciplinaire en vue de le révoquer. La cour n’a pas suffisamment motivé sa décision en se bornant à relever l’existence d’antécédents judiciaires, sans caractériser les faits et sans apprécier s’ils étaient de nature à justifier la révocation. Au fond, eu égard à leur ancienneté et à leur nature, ces faits n’affectaient pas le bon fonctionnement du service.",
+    "id": "cass-civ1-2000-05-03-98-11-381",
+    "nom": "Baldus",
+    "kind": "Arrêt",
+    "court": "Cour de cassation, première chambre civile",
+    "courtShort": "Cass. 1re civ.",
+    "date": "3 mai 2000",
+    "dateISO": "2000-05-03",
+    "numero": "n° 98-11.381",
+    "matiere": "Droit civil",
+    "matiereKey": "civil",
+    "titre": "L’acheteur n’est pas tenu de révéler la valeur du bien",
+    "faits": "Une vendeuse cède des photographies au même acheteur à plusieurs reprises. Elle apprend ensuite que les clichés avaient une valeur bien supérieure au prix payé et demande l’annulation de la vente pour réticence dolosive.",
+    "probleme": "L’acheteur doit-il informer le vendeur de la valeur exacte du bien qu’il acquiert ?",
+    "solution": "La Cour de cassation juge que l’acheteur n’est pas tenu d’informer le vendeur de la valeur des photographies. Le silence sur cette valeur ne constitue pas, à lui seul, une réticence dolosive.",
     "notions": [
       {
-        "terme": "Pouvoir disciplinaire",
-        "definition": "Faculté reconnue à l’administration de sanctionner un agent dont le comportement méconnaît ses obligations professionnelles."
+        "terme": "Dol",
+        "definition": "Manœuvre ou dissimulation intentionnelle ayant déterminé le consentement d’une partie."
       },
       {
-        "terme": "Faits antérieurs au recrutement",
-        "definition": "Faits commis avant la nomination de l’agent, qui peuvent fonder une sanction s’ils révèlent une incompatibilité avec le maintien dans la fonction publique."
-      },
-      {
-        "terme": "Contrôle de l’excès de pouvoir",
-        "definition": "Contrôle par lequel le juge vérifie la légalité d’une sanction administrative, y compris son adéquation aux faits reprochés."
+        "terme": "Obligation précontractuelle d’information",
+        "definition": "Devoir légal d’informer l’autre partie sur les éléments déterminants du consentement, sous certaines conditions."
       }
     ],
-    "portee": "Le Conseil d’État admet que des faits antérieurs au recrutement puissent fonder une révocation, mais exige du juge qu’il caractérise ces faits et apprécie leur gravité et leur ancienneté au regard de la carrière de l’agent.",
+    "portee": "Baldus distingue la dissimulation d’une information due de la simple absence de révélation de la valeur d’un bien.",
     "quiz": {
-      "question": "Selon le Conseil d’État, à quelle condition des faits antérieurs au recrutement d’un fonctionnaire peuvent-ils fonder une révocation ?",
+      "question": "L’acheteur devait-il révéler au vendeur la valeur des photographies ?",
       "options": [
-        "À condition qu’ils aient donné lieu à une condamnation pénale inscrite au casier judiciaire",
-        "À condition que le supérieur hiérarchique en ait eu connaissance avant la nomination",
-        "Lorsqu’ils révèlent, par leur nature et en dépit de leur ancienneté, une incompatibilité avec le maintien de l’intéressé dans la fonction publique"
+        "Non, pas dans les circonstances de l’espèce",
+        "Oui, toute différence de valeur constitue un dol",
+        "Oui, dès que le vendeur est un particulier"
       ],
-      "bonne": 2,
-      "explication": "Le Conseil d’État retient que l’administration peut engager une procédure disciplinaire si ces faits révèlent, par leur nature et malgré leur ancienneté, une incompatibilité avec le maintien de l’agent dans la fonction publique."
+      "bonne": 0,
+      "explication": "La Cour juge que l’acheteur n’avait pas à informer le vendeur de la valeur exacte des photographies."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2023-05-03/438248"
+      "label": "Texte intégral — Légifrance",
+      "url": "https://www.legifrance.gouv.fr/juri/id/JURITEXT000007043587"
     }
   },
   {
@@ -5903,48 +5847,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2022-05-11-449370",
-    "nom": "Association Moto-Club de Nevers et de la Nièvre",
+    "id": "ce-2004-05-11-255886",
+    "nom": "Association AC !",
     "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "11 mai 2022",
-    "dateISO": "2022-05-11",
-    "numero": "n° 449370",
+    "court": "Conseil d’État, Assemblée",
+    "courtShort": "CE, Ass.",
+    "date": "11 mai 2004",
+    "dateISO": "2004-05-11",
+    "numero": "n° 255886",
     "matiere": "Droit administratif",
     "matiereKey": "administratif",
-    "titre": "Service d’ordre public : remboursement par l’organisateur",
-    "faits": "L’association Moto-Club de Nevers et de la Nièvre a organisé en 2016 les épreuves du championnat du monde moto « Superbike » sur le circuit de Nevers Magny-Cours. Les services de la gendarmerie nationale y ont assuré un service d’ordre et l’association a reçu une facture de 3 718,15 euros, puis un titre de perception comprenant une majoration. L’association, à but non lucratif, n’avait pas signé la convention proposée par le préfet.",
-    "probleme": "Les frais d’un service d’ordre assuré par les forces de gendarmerie à l’occasion d’une manifestation sportive sont-ils dus par l’organisateur, même en l’absence de convention et de but lucratif ?",
-    "solution": "Le Conseil d’État juge que seuls les organisateurs de manifestations sportives, récréatives ou culturelles à but lucratif peuvent se voir imposer par l’État la tenue d’un service d’ordre, mais que toute personne pour le compte de laquelle un tel service est assuré doit rembourser les dépenses correspondantes. L’absence de convention ne fait pas obstacle à cette mise à charge lorsque les prestations, directement imputables à l’événement, vont au-delà des besoins normaux de sécurité. Le pourvoi est rejeté.",
+    "titre": "Le juge peut moduler les effets d’une annulation",
+    "faits": "Des associations demandent l’annulation de dispositions réglementaires relatives à l’assurance chômage. Une annulation rétroactive immédiate risquerait de bouleverser les situations constituées sous leur empire.",
+    "probleme": "Le juge administratif peut-il limiter dans le temps les effets d’une annulation contentieuse ?",
+    "solution": "Le Conseil d’État reconnaît qu’à titre exceptionnel, après avoir recueilli les observations des parties et examiné les conséquences de la rétroactivité, il peut moduler dans le temps les effets de l’annulation.",
     "notions": [
       {
-        "terme": "Service d’ordre",
-        "definition": "Dispositif de sécurité mis en place par les forces de police ou de gendarmerie pour encadrer une manifestation."
+        "terme": "Annulation contentieuse",
+        "definition": "Décision du juge qui fait disparaître rétroactivement un acte administratif illégal."
       },
       {
-        "terme": "Obligations normales de la puissance publique",
-        "definition": "Besoins de maintien de l’ordre que la collectivité doit assurer en principe par elle-même, sans pouvoir en réclamer le coût à un tiers."
-      },
-      {
-        "terme": "Titre de perception",
-        "definition": "Acte exécutoire émis par l’État en vue d’obtenir le paiement d’une somme due par un débiteur."
+        "terme": "Modulation dans le temps",
+        "definition": "Limitation par le juge des effets temporels d’une annulation afin d’éviter des conséquences excessives."
       }
     ],
-    "portee": "Les frais d’un service d’ordre qui excède les besoins normaux de sécurité sont remboursés par l’organisateur, qu’il poursuive ou non un but lucratif et qu’une convention ait été signée ou non.",
+    "portee": "Association AC ! permet au juge de concilier le principe de rétroactivité de l’annulation avec la sécurité juridique.",
     "quiz": {
-      "question": "L’absence de but lucratif de la manifestation et l’absence de convention font-elles obstacle au remboursement des frais de gendarmerie ?",
+      "question": "Dans quel cas le juge peut-il moduler les effets d’une annulation ?",
       "options": [
-        "Oui, l’une comme l’autre y font obstacle",
-        "Non, aucune des deux n’y fait obstacle",
-        "Oui, seule l’absence de convention y fait obstacle"
+        "À titre exceptionnel, si la rétroactivité entraîne des conséquences manifestement excessives",
+        "Chaque fois que l’administration le demande",
+        "Jamais : toute annulation est nécessairement rétroactive sans exception"
       ],
-      "bonne": 1,
-      "explication": "Le Conseil d’État juge que ni l’absence de caractère lucratif de la manifestation ni l’absence de signature de la convention ne font obstacle à la mise à la charge de l’organisateur des frais de service d’ordre excédant les obligations normales de la puissance publique."
+      "bonne": 0,
+      "explication": "La modulation est exceptionnelle et suppose une appréciation concrète des conséquences de la rétroactivité."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2022-05-11/449370"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/2004-05-11/255886"
     }
   },
   {
@@ -6488,48 +6428,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2024-05-24-472321",
-    "nom": "M. A. D.",
-    "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "24 mai 2024",
-    "dateISO": "2024-05-24",
-    "numero": "n° 472321",
-    "matiere": "Urbanisme et aménagement",
-    "matiereKey": "urbanisme",
-    "titre": "Permis tacite : la première présentation du courrier compte",
-    "faits": "M. D a déposé le 17 octobre 2018 une demande de permis d’aménager un lotissement de treize lots à Venelles. Le maire a sursis à statuer par arrêté du 7 janvier 2019. Le pli recommandé contenant cette décision a été remis à La Poste le 15 janvier 2019, mais sa première présentation à l’adresse de M. D est datée du 19 janvier 2019. Le tribunal administratif de Marseille a annulé le sursis à statuer ; la cour administrative d’appel de Marseille a jugé au contraire que le pli avait été remis à La Poste en temps utile pour être notifié avant l’expiration du délai d’instruction de trois mois.",
-    "probleme": "À quelle date une décision de sursis à statuer notifiée par lettre recommandée avec demande d’avis de réception est-elle réputée reçue par le pétitionnaire ?",
-    "solution": "À la date de la première présentation du courrier à l’adresse de l’intéressé. Lorsque la décision est parvenue au pétitionnaire après l’expiration du délai d’instruction et que l’administration conteste l’existence d’un permis tacite, il lui incombe d’établir la date à laquelle le pli a fait l’objet d’une première présentation. En l’espèce, le pli avait été présenté le 19 janvier 2019, après l’expiration du délai d’instruction. En se fondant sur la remise du pli à La Poste, circonstance inopérante, la cour a commis une erreur de droit ; l’arrêt est annulé et l’affaire lui est renvoyée.",
+    "id": "cass-mixte-1975-05-24-73-13-556",
+    "nom": "Jacques Vabre",
+    "kind": "Arrêt",
+    "court": "Cour de cassation, chambre mixte",
+    "courtShort": "Cass. ch. mixte",
+    "date": "24 mai 1975",
+    "dateISO": "1975-05-24",
+    "numero": "n° 73-13.556",
+    "matiere": "Droit européen",
+    "matiereKey": "europeen",
+    "titre": "Le juge judiciaire contrôle la conformité de la loi aux traités",
+    "faits": "Des sociétés contestent une taxation appliquée à du café soluble importé d’un autre État membre. Elles soutiennent que la taxe est incompatible avec le traité instituant la Communauté économique européenne.",
+    "probleme": "Le juge judiciaire peut-il écarter une loi française incompatible avec un traité international ?",
+    "solution": "La Cour de cassation accepte de contrôler la compatibilité de la loi avec le traité et d’écarter la loi nationale incompatible dans le litige.",
     "notions": [
       {
-        "terme": "Permis tacite",
-        "definition": "Décision implicite de permis de construire, d’aménager ou de démolir née du silence gardé par l’administration à l’expiration du délai d’instruction."
+        "terme": "Contrôle de conventionnalité",
+        "definition": "Vérification de la compatibilité d’une loi avec un traité international applicable."
       },
       {
-        "terme": "Sursis à statuer sur une demande de permis",
-        "definition": "Décision par laquelle l’autorité d’urbanisme diffère sa réponse dans les cas prévus par le code de l’urbanisme ; notifiée dans le délai, elle fait obstacle à la naissance d’un permis tacite."
-      },
-      {
-        "terme": "Notification par lettre recommandée",
-        "definition": "Mode de notification prévu à l’article R. 424-10 du code de l’urbanisme, la décision étant réputée reçue à la date de première présentation du courrier."
+        "terme": "Primauté du traité",
+        "definition": "En cas de conflit, le traité régulièrement introduit dans l’ordre interne prévaut sur la loi dans les conditions prévues par la Constitution."
       }
     ],
-    "portee": "La décision précise le point de départ de la notification des décisions d’urbanisme : seule compte la première présentation du pli recommandé au pétitionnaire, et non sa remise à La Poste, pour déterminer si un permis tacite est né.",
+    "portee": "Jacques Vabre marque l’acceptation par le juge judiciaire du contrôle de conventionnalité des lois.",
     "quiz": {
-      "question": "À quelle date la décision de sursis à statuer notifiée par lettre recommandée est-elle réputée reçue par le pétitionnaire ?",
+      "question": "Que peut faire le juge judiciaire lorsqu’une loi est incompatible avec un traité applicable ?",
       "options": [
-        "À la date de la première présentation du courrier à l’adresse de l’intéressé",
-        "À la date de remise du pli aux services de La Poste",
-        "À la date de signature de l’avis de réception par le pétitionnaire"
+        "Écarter la loi dans le litige dont il est saisi",
+        "Annuler la loi pour tous les justiciables",
+        "Refuser d’examiner l’argument tiré du traité"
       ],
       "bonne": 0,
-      "explication": "Le demandeur est réputé avoir reçu notification à la date de première présentation du courrier ; il appartient à l’administration d’établir cette date lorsqu’elle conteste la naissance d’un permis tacite."
+      "explication": "Le juge judiciaire peut écarter la loi incompatible dans le litige, sans l’abroger."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2024-05-24/472321"
+      "label": "Texte intégral — Cour de cassation",
+      "url": "https://www.courdecassation.fr/decision/60793aab9ba5988459c3c298"
     }
   },
   {
@@ -6668,48 +6604,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2024-05-28-488994",
-    "nom": "M. C. E.",
-    "kind": "Décision",
+    "id": "ce-1954-05-28-barel",
+    "nom": "Barel",
+    "kind": "Arrêt",
     "court": "Conseil d’État",
     "courtShort": "CE",
-    "date": "28 mai 2024",
-    "dateISO": "2024-05-28",
-    "numero": "n° 488994",
-    "matiere": "Droit de l’éducation",
-    "matiereKey": "education",
-    "titre": "Suspension d’un président d’université : une mesure conservatoire",
-    "faits": "À la suite d’un signalement de sept personnes et d’un rapport de l’inspection générale relevant un « système harcelant institutionnalisé » à l’université, la ministre de l’enseignement supérieur a suspendu M. E, professeur des universités et président de l’établissement, pour une durée d’un an, sans privation de traitement. Deux arrêtés ultérieurs ont adapté la suspension aux congés de maladie de l’intéressé. Une procédure disciplinaire a été engagée devant le Conseil national de l’enseignement supérieur et de la recherche.",
-    "probleme": "Le ministre chargé de l’enseignement supérieur peut-il suspendre un professeur des universités qui préside l’université, et à quelles conditions ?",
-    "solution": "Oui. Sur le fondement de l’article L. 951-4 du code de l’éducation, la suspension d’un membre du personnel de l’enseignement supérieur est une mesure conservatoire destinée à préserver l’intérêt du service public universitaire. Elle suppose que les faits imputés présentent un caractère suffisant de vraisemblance et de gravité et que la poursuite des activités de l’intéressé présente des inconvénients suffisamment sérieux pour le service ou les procédures en cours. Le président de l’université est au nombre des personnels susceptibles de faire l’objet d’une telle mesure, qui fait alors obstacle à ce qu’il préside le conseil d’administration. En l’espèce, au vu du rapport d’inspection dont disposait la ministre, les conditions étaient remplies ; la mesure n’est pas soumise à motivation.",
+    "date": "28 mai 1954",
+    "dateISO": "1954-05-28",
+    "numero": "n° 28238 et autres",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "L’égalité d’accès aux emplois publics",
+    "faits": "Plusieurs candidats sont écartés du concours d’entrée à l’ENA. Le Conseil d’État recherche si leur exclusion repose uniquement sur leurs opinions politiques.",
+    "probleme": "L’administration peut-elle écarter un candidat d’un concours public en raison de ses opinions politiques ?",
+    "solution": "Le Conseil d’État rappelle le principe d’égalité d’accès aux emplois publics et juge illégal d’écarter un candidat sur le seul fondement de ses opinions politiques.",
     "notions": [
       {
-        "terme": "Mesure conservatoire",
-        "definition": "Mesure provisoire prise dans l’attente d’une sanction définitive pour préserver l’intérêt du service, sans préjuger de la responsabilité de l’intéressé."
+        "terme": "Égalité d’accès aux emplois publics",
+        "definition": "Principe interdisant les discriminations illégales entre candidats aux emplois et fonctions publics."
       },
       {
-        "terme": "Suspension d’un membre du personnel de l’enseignement supérieur",
-        "definition": "Mesure prévue par l’article L. 951-4 du code de l’éducation, prononcée par le ministre pour un temps n’excédant pas un an et sans privation de traitement."
-      },
-      {
-        "terme": "Président d’université",
-        "definition": "Membre du personnel de l’enseignement supérieur élu pour diriger l’université, qui préside son conseil d’administration."
+        "terme": "Contrôle du juge",
+        "definition": "Examen de la légalité des motifs retenus par l’administration pour prendre sa décision."
       }
     ],
-    "portee": "La décision précise le régime de la suspension des enseignants-chercheurs, et notamment des présidents d’université : mesure conservatoire qui peut suspendre l’ensemble des fonctions, y compris la présidence du conseil d’administration, sans être soumise à motivation formelle.",
+    "portee": "Barel protège l’égal accès aux concours et illustre le contrôle du juge sur les motifs d’une décision administrative.",
     "quiz": {
-      "question": "Quelle est la nature de la mesure de suspension prononcée sur le fondement de l’article L. 951-4 du code de l’éducation ?",
+      "question": "Quel motif ne peut pas, à lui seul, justifier l’exclusion d’un candidat d’un concours public ?",
       "options": [
-        "Une sanction disciplinaire définitive interdisant l’exercice de toute fonction universitaire",
-        "Une mesure conservatoire visant à préserver l’intérêt du service, prononcée si les faits sont vraisemblables et graves et si la poursuite des activités présente des inconvénients sérieux pour le service",
-        "Une mesure qui prive l’intéressé de son traitement pendant la durée de la suspension"
+        "Ses opinions politiques",
+        "L’absence d’une condition de diplôme légalement requise",
+        "Une épreuve non réussie selon les règles du concours"
       ],
-      "bonne": 1,
-      "explication": "La suspension est une mesure conservatoire, sans privation de traitement, qui suppose des faits suffisamment vraisemblables et graves et des inconvénients sérieux pour le service ou les procédures en cours."
+      "bonne": 0,
+      "explication": "L’exclusion fondée exclusivement sur les opinions politiques méconnaît l’égalité d’accès aux emplois publics."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2024-05-28/488994"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/1954-05-28/28238"
     }
   },
   {
@@ -7973,48 +7905,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2023-06-26-465640",
-    "nom": "Mme B A",
-    "kind": "Décision",
+    "id": "ce-1959-06-26-92099",
+    "nom": "Syndicat général des ingénieurs-conseils",
+    "kind": "Arrêt",
     "court": "Conseil d’État",
     "courtShort": "CE",
-    "date": "26 juin 2023",
-    "dateISO": "2023-06-26",
-    "numero": "n° 465640",
-    "matiere": "Droit de la santé",
-    "matiereKey": "sante",
-    "titre": "Affection iatrogène : apprécier le dommage dans son ensemble",
-    "faits": "Mme A a subi en 2012 au centre hospitalier de Montmorillon un traitement par radiochimiothérapie et curiethérapie pour un cancer du col de l’utérus. Elle a présenté des troubles digestifs et urinaires liés à une cystite et à une entérite radiques. Elle a demandé à l’Office national d’indemnisation des accidents médicaux, des affections iatrogènes et des infections nosocomiales (ONIAM) la réparation de ses préjudices au titre de la solidarité nationale. La cour administrative d’appel de Bordeaux a rejeté sa demande.",
-    "probleme": "L’ONIAM doit-il indemniser au titre de la solidarité nationale l’ensemble des dommages directement imputables à une même affection iatrogène, et non chaque dommage pris isolément ?",
-    "solution": "Oui. Aux termes de l’article L. 1142-1 II du code de la santé publique, un accident médical, une affection iatrogène ou une infection nosocomiale ouvre droit à réparation au titre de la solidarité nationale lorsqu’il a pour le patient des conséquences anormales au regard de son état de santé comme de son évolution prévisible et présente un caractère de gravité, apprécié notamment au regard de la perte de capacités fonctionnelles et des conséquences sur la vie privée et professionnelle ; le seuil de gravité est fixé à 24 % par l’article D. 1142-1. En examinant séparément la cystite et l’entérite radiques, qui résultaient du même traitement et étaient imputables à une même affection iatrogène, la cour a commis une erreur de droit : son arrêt est annulé.",
+    "date": "26 juin 1959",
+    "dateISO": "1959-06-26",
+    "numero": "n° 92099",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "Les principes généraux du droit s’imposent au pouvoir réglementaire",
+    "faits": "Un syndicat conteste un décret réglementant la profession d’architecte dans les territoires d’outre-mer. Le décret a été pris dans le domaine du pouvoir réglementaire autonome.",
+    "probleme": "Le pouvoir réglementaire autonome doit-il respecter les principes généraux du droit en l’absence de loi ?",
+    "solution": "Le Conseil d’État juge que toute autorité réglementaire, y compris lorsqu’elle agit dans le domaine autonome, doit respecter les principes généraux du droit.",
     "notions": [
       {
-        "terme": "Solidarité nationale (art. L. 1142-1 II CSP)",
-        "definition": "Prise en charge par l’ONIAM des dommages médicaux graves lorsque la responsabilité d’un professionnel ou d’un établissement n’est pas engagée."
+        "terme": "Pouvoir réglementaire autonome",
+        "definition": "Pouvoir du Gouvernement d’édicter des règlements dans les matières qui ne relèvent pas du domaine de la loi."
       },
       {
-        "terme": "Affection iatrogène",
-        "definition": "Trouble de santé provoqué par un acte de prévention, de diagnostic ou de soins."
-      },
-      {
-        "terme": "Seuil de gravité (art. D. 1142-1 CSP)",
-        "definition": "Taux d’atteinte permanente à l’intégrité physique ou psychique, fixé à 24 %, qui conditionne l’indemnisation au titre de la solidarité nationale."
+        "terme": "Principes généraux du droit",
+        "definition": "Règles dégagées par le juge que l’administration doit respecter, même sans texte législatif exprès."
       }
     ],
-    "portee": "La décision invite à une appréciation globale de la gravité : plusieurs séquelles liées au même acte de soins se cumulent pour l’évaluation.",
+    "portee": "La décision soumet l’ensemble du pouvoir réglementaire au respect des principes généraux du droit.",
     "quiz": {
-      "question": "Comment apprécier le caractère de gravité des conséquences d’une affection iatrogène ?",
+      "question": "Le pouvoir réglementaire autonome est-il dispensé de respecter les principes généraux du droit ?",
       "options": [
-        "En examinant chaque séquelle séparément",
-        "Au regard de l’ensemble des dommages imputables à une même affection iatrogène",
-        "Au regard de la seule durée de l’arrêt de travail"
+        "Non, ils s’imposent à toute autorité réglementaire",
+        "Oui, dès lors qu’aucune loi ne s’applique",
+        "Oui, sauf en matière d’architecture"
       ],
-      "bonne": 1,
-      "explication": "Les dommages qui résultent d’une même affection iatrogène doivent être appréciés ensemble pour déterminer si le seuil de gravité est atteint."
+      "bonne": 0,
+      "explication": "Le Conseil d’État affirme que les principes généraux du droit s’imposent à toute autorité réglementaire."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2023-06-26/465640"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/1959-06-26/92099"
     }
   },
   {
@@ -8468,48 +8396,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2022-07-07-459456",
-    "nom": "M. B",
-    "kind": "Décision",
+    "id": "ce-1950-07-07-01645",
+    "nom": "Dehaene",
+    "kind": "Arrêt",
     "court": "Conseil d’État",
     "courtShort": "CE",
-    "date": "7 juillet 2022",
-    "dateISO": "2022-07-07",
-    "numero": "n° 459456",
-    "matiere": "Fonction publique",
-    "matiereKey": "fonctionpublique",
-    "titre": "Mutation d’office : la situation de famille doit être prise en compte",
-    "faits": "M. B, inspecteur des finances publiques affecté au Val-d’Oise depuis 2013, a été muté d’office dans les Yvelines par arrêté du 29 octobre 2021, avec une installation au 1er décembre 2021. Il a saisi le juge des référés d’une demande de suspension de cet arrêté, rejetée par ordonnance du 30 novembre 2021. Il se pourvoit en cassation.",
-    "probleme": "Les dispositions statutaires qui imposent de tenir compte de la situation de famille des fonctionnaires s’appliquent-elles aux mutations prononcées d’office par l’autorité compétente dans l’intérêt du service ?",
-    "solution": "Le Conseil d’État rappelle que l’article 60 de la loi du 11 janvier 1984, désormais codifié aux articles L. 512-18 et L. 512-19 du code général de la fonction publique, prévoit la prise en considération de la situation de famille des fonctionnaires pour leurs mutations, y compris lorsque l’autorité compétente décide de la mutation dans l’intérêt du service. En jugeant que ces dispositions ne concernent que les mouvements de fonctionnaires et non les mutations décidées dans l’intérêt du service, le juge des référés a commis une erreur de droit. L’ordonnance est annulée ; statuant en référé, le Conseil d’État rejette toutefois la demande de suspension, aucun des moyens invoqués n’étant propre à créer un doute sérieux.",
+    "date": "7 juillet 1950",
+    "dateISO": "1950-07-07",
+    "numero": "n° 01645",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "Le droit de grève dans les services publics",
+    "faits": "Un agent public est sanctionné après avoir participé à une grève. Il conteste la sanction en invoquant le droit de grève reconnu par le Préambule de 1946.",
+    "probleme": "Comment concilier le droit de grève des agents publics avec la continuité du service public ?",
+    "solution": "Le Conseil d’État reconnaît le droit de grève, tout en admettant que les autorités responsables du service en réglementent l’exercice pour assurer la continuité du service public.",
     "notions": [
       {
-        "terme": "Mutation d’office",
-        "definition": "Changement d’affectation décidé par l’autorité compétente sans demande du fonctionnaire, notamment dans l’intérêt du service."
+        "terme": "Droit de grève",
+        "definition": "Droit reconnu aux travailleurs, dont l’exercice peut être encadré par la loi et les nécessités du service public."
       },
       {
-        "terme": "Prise en compte de la situation de famille",
-        "definition": "Obligation pour l’autorité de tenir compte, dans toute la mesure compatible avec le bon fonctionnement du service, des demandes et de la situation de famille des fonctionnaires."
-      },
-      {
-        "terme": "Référé-suspension",
-        "definition": "Procédure permettant au juge, en cas d’urgence et de doute sérieux sur la légalité, d’ordonner la suspension de l’exécution d’une décision administrative."
+        "terme": "Continuité du service public",
+        "definition": "Principe exigeant que les services publics fonctionnent de manière régulière."
       }
     ],
-    "portee": "La décision étend la garantie statutaire : même une mutation prononcée dans l’intérêt du service doit tenir compte des demandes et de la situation de famille du fonctionnaire.",
+    "portee": "Dehaene organise la conciliation entre deux exigences constitutionnelles et administratives : grève et continuité.",
     "quiz": {
-      "question": "Quelle règle le Conseil d’État rappelle-t-il à propos des mutations de fonctionnaires ?",
+      "question": "Quelle exigence peut justifier l’encadrement du droit de grève dans un service public ?",
       "options": [
-        "L’autorité tient compte des demandes et de la situation de famille, même pour une mutation d’office décidée dans l’intérêt du service",
-        "La situation de famille n’est prise en compte que pour les mutations demandées par le fonctionnaire",
-        "Les mutations d’office dans l’intérêt du service échappent à toute condition statutaire"
+        "La continuité du service public",
+        "La préférence personnelle du chef de service",
+        "La seule demande des usagers"
       ],
       "bonne": 0,
-      "explication": "L’article 60 de la loi du 11 janvier 1984, aujourd’hui codifié, s’applique à toutes les mutations, y compris celles prononcées d’office dans l’intérêt du service."
+      "explication": "L’exercice du droit de grève peut être encadré pour assurer la continuité du service public."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2022-07-07/459456"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/1950-07-07/01645"
     }
   },
   {
@@ -9908,48 +9832,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2025-08-08-506939",
-    "nom": "M. B",
-    "kind": "Ordonnance",
+    "id": "ce-1919-08-08-56377",
+    "nom": "Labonne",
+    "kind": "Arrêt",
     "court": "Conseil d’État",
-    "courtShort": "CE, juge des référés",
-    "date": "8 août 2025",
-    "dateISO": "2025-08-08",
-    "numero": "n° 506939",
+    "courtShort": "CE",
+    "date": "8 août 1919",
+    "dateISO": "1919-08-08",
+    "numero": "n° 56377",
     "matiere": "Droit administratif",
     "matiereKey": "administratif",
-    "titre": "Le juge des référés ne peut remettre en cause un jugement",
-    "faits": "M. B demande au juge des référés du Conseil d’État, sur le fondement de l’article L. 521-2 du code de justice administrative, d’annuler deux ordonnances de la section du contentieux rejetant sa requête et son recours en révision, et d’enjoindre à la cour d’appel de Paris de lui transmettre des pièces. Il invoque une atteinte à son droit à un recours effectif et à la présomption d’innocence.",
-    "probleme": "Le juge des référés peut-il annuler des décisions juridictionnelles ou adresser des injonctions à une juridiction de l’ordre judiciaire ?",
-    "solution": "Non. Les pouvoirs que le juge des référés tient de l’article L. 521-2 du code de justice administrative ne l’habilitent ni à remettre en cause les décisions d’une autorité investie d’une fonction juridictionnelle, ni à lui adresser des injonctions. Par ailleurs, l’injonction tendant à ce que le Président de la République, le Premier ministre et le garde des sceaux saisissent l’inspection générale de la justice d’un audit porte sur une mesure insusceptible de produire effet à très bref délai. La requête est rejetée selon la procédure de l’article L. 522-3.",
+    "titre": "Le pouvoir de police générale à l’échelle nationale",
+    "faits": "Un automobiliste conteste une mesure nationale de police de la circulation prise par le chef de l’État. Le litige porte sur l’autorité compétente pour adopter une telle réglementation.",
+    "probleme": "Le chef de l’État peut-il édicter des mesures de police applicables sur l’ensemble du territoire ?",
+    "solution": "Le Conseil d’État reconnaît au chef de l’État un pouvoir de police générale à l’échelle nationale, sous réserve du respect des textes et des compétences locales.",
     "notions": [
       {
-        "terme": "Référé-liberté",
-        "definition": "Procédure d’urgence (article L. 521-2 du code de justice administrative) permettant au juge d’ordonner les mesures nécessaires à la sauvegarde d’une liberté fondamentale à laquelle une autorité publique porte une atteinte grave et manifestement illégale."
+        "terme": "Police administrative",
+        "definition": "Activité visant à prévenir les troubles à l’ordre public."
       },
       {
-        "terme": "Injonction",
-        "definition": "Ordre adressé par le juge à une autorité pour qu’elle prenne une mesure déterminée."
-      },
-      {
-        "terme": "Fonction juridictionnelle",
-        "definition": "Activité consistant à trancher des litiges ; les décisions rendues à ce titre ne peuvent être remises en cause par le juge des référés."
+        "terme": "Pouvoir de police générale",
+        "definition": "Compétence permettant d’édicter des mesures générales de prévention des troubles à l’ordre public."
       }
     ],
-    "portee": "La décision rappelle la limite des pouvoirs du juge des référés : il ne peut ni connaître des décisions d’une juridiction ni lui enjoindre d’accomplir un acte de procédure.",
+    "portee": "Labonne est un arrêt de référence sur l’existence d’un pouvoir national de police générale.",
     "quiz": {
-      "question": "Pourquoi la requête de M. B est-elle rejetée ?",
+      "question": "Quelle compétence Labonne reconnaît-il au chef de l’État ?",
       "options": [
-        "Parce qu’il n’avait pas épuisé les voies de recours devant le Conseil d’État",
-        "Parce que le juge des référés ne peut ni remettre en cause des décisions juridictionnelles ni adresser d’injonction à une juridiction",
-        "Parce que l’audit demandé à l’inspection générale de la justice relevait du Conseil constitutionnel"
+        "Édicter des mesures nationales de police générale",
+        "Juger les infractions routières",
+        "Annuler les arrêtés municipaux sans contrôle"
       ],
-      "bonne": 1,
-      "explication": "L’article L. 521-2 du code de justice administrative ne permet pas au juge des référés de remettre en cause les décisions d’une autorité juridictionnelle ni de lui adresser des injonctions."
+      "bonne": 0,
+      "explication": "L’arrêt admet un pouvoir national de police générale."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-08-08/506939"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/1919-08-08/56377"
     }
   },
   {
@@ -13148,48 +13068,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2026-10-19-508690",
-    "nom": "Commune de Sin-le-Noble",
-    "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "19 octobre 2026",
-    "dateISO": "2026-10-19",
-    "numero": "n° 508690",
-    "matiere": "Commande publique",
-    "matiereKey": "commande",
-    "titre": "Marché public : les paiements s’imputent d’abord sur le principal",
-    "faits": "La cour administrative d’appel de Douai avait condamné la commune de Sin-le-Noble à verser à la société Eiffage Construction Nord-Pas-de-Calais le solde d’un marché de travaux, avec intérêts contractuels et capitalisation. Saisie par l’entreprise sur le fondement de l’article L. 911-4 du code de justice administrative, la cour a enjoint à la commune de calculer et de verser les intérêts moratoires restant dus, en imputant les sommes déjà payées sur le capital.",
-    "probleme": "En cas d’exécution d’un jugement condamnant une personne publique à payer le solde d’un marché avec intérêts, les paiements partiels s’imputent-ils d’abord sur le principal ou sur les intérêts ?",
-    "solution": "Le Conseil d’État rappelle d’abord que le juge saisi sur le fondement de l’article L. 911-4 peut préciser la portée d’une condamnation obscure ou ambiguë, sans remettre en cause ce qui a été prescrit ni connaître des erreurs de droit de la décision à exécuter. Sur le fond, il juge que les dispositions régissant les paiements des marchés publics, issues de la loi du 28 janvier 2013 et désormais codifiées aux articles L. 2192-12 et suivants du code de la commande publique, imposent que les sommes versées en paiement partiel s’imputent prioritairement sur la somme due à titre principal, et non sur les intérêts déjà courus. Le pourvoi de la commune est rejeté.",
+    "id": "ce-1962-10-19-58502",
+    "nom": "Canal, Robin et Godot",
+    "kind": "Arrêt",
+    "court": "Conseil d’État, Assemblée",
+    "courtShort": "CE, Ass.",
+    "date": "19 octobre 1962",
+    "dateISO": "1962-10-19",
+    "numero": "n° 58502",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "Le contrôle des actes pris sur délégation législative",
+    "faits": "Une ordonnance institue une cour militaire de justice selon une procédure dérogatoire. Des personnes condamnées contestent l’ordonnance devant le Conseil d’État.",
+    "probleme": "Le pouvoir exécutif peut-il, sur habilitation législative, créer une juridiction dont la procédure méconnaît les principes généraux du droit pénal ?",
+    "solution": "Le Conseil d’État annule l’ordonnance : la délégation reçue ne permettait pas au Gouvernement de porter une atteinte aussi grave aux principes généraux du droit pénal.",
     "notions": [
       {
-        "terme": "Recours en exécution",
-        "definition": "Procédure permettant à la partie intéressée de demander au juge, sur le fondement de l’article L. 911-4 du code de justice administrative, d’assurer l’exécution de sa décision."
+        "terme": "Délégation législative",
+        "definition": "Habilitation donnée par le Parlement au Gouvernement pour intervenir dans un domaine déterminé."
       },
       {
-        "terme": "Intérêts moratoires",
-        "definition": "Intérêts dus à raison du retard de paiement d’une somme d’argent, majorés dans les marchés publics selon un taux fixé par les textes."
-      },
-      {
-        "terme": "Imputation des paiements",
-        "definition": "Règles qui déterminent, en cas de paiement partiel, la dette sur laquelle la somme versée s’impute en priorité."
+        "terme": "Principes généraux du droit",
+        "definition": "Règles fondamentales dégagées par le juge et opposables à l’administration."
       }
     ],
-    "portee": "L’arrêt donne au juge de l’exécution les clés du calcul des intérêts dus par une personne publique sur un marché : l’imputation prioritaire sur le capital réduit l’assiette des intérêts.",
+    "portee": "Canal rappelle que les actes pris sur délégation demeurent soumis au contrôle du juge et aux principes fondamentaux.",
     "quiz": {
-      "question": "Pourquoi la cour administrative d’appel a-t-elle pu préciser les modalités de calcul des intérêts dans son arrêt du 31 juillet 2025 ?",
+      "question": "Pourquoi le Conseil d’État annule-t-il l’ordonnance dans Canal ?",
       "options": [
-        "Parce que le juge de l’exécution peut rectifier une erreur de droit commise par le juge du fond",
-        "Parce que l’article 1343-1 du code civil autorise le juge à modifier l’imputation des paiements",
-        "Parce que, saisi sur le fondement de l’article L. 911-4, le juge peut préciser la portée d’une condamnation obscure ou ambiguë"
+        "Elle excède l’habilitation reçue et porte une atteinte grave aux principes généraux du droit pénal",
+        "Toute ordonnance est illégale",
+        "Le Conseil d’État ne peut jamais contrôler un acte du Gouvernement"
       ],
-      "bonne": 2,
-      "explication": "Le juge de l’exécution peut lever l’ambiguïté d’une condamnation, mais ne peut rectifier une erreur de droit ou de fait, qui relève des voies de recours."
+      "bonne": 0,
+      "explication": "Le Gouvernement a dépassé les limites de la délégation en instituant une procédure contraire aux principes généraux."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-10-19/508690"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/1962-10-19/58502"
     }
   },
   {
@@ -13463,93 +13379,85 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2023-10-26-452787",
-    "nom": "M. A C c. M. D B",
+    "id": "ce-2001-10-26-197018",
+    "nom": "Ternon",
     "kind": "Décision",
     "court": "Conseil d’État",
     "courtShort": "CE",
-    "date": "26 octobre 2023",
-    "dateISO": "2023-10-26",
-    "numero": "n° 452787",
-    "matiere": "Droit de la santé",
-    "matiereKey": "sante",
-    "titre": "Honoraires médicaux : le recouvrement du dépassement examiné",
-    "faits": "M. C, invalide bénéficiaire de l’allocation aux adultes handicapés, consulte M. D B, médecin dermatologue, dans le cadre du suivi de sa transplantation rénale. Le médecin lui demande un dépassement d’honoraires de 12 euros, que le patient refuse de payer. Le médecin mandate alors un cabinet de recouvrement, qui adresse trois mises en demeure au patient pour des sommes croissantes. La chambre disciplinaire nationale de l’ordre des médecins rejette la plainte de M. C, après avoir jugé que le supplément d’honoraires n’était pas contraire à l’article R. 4127-53 du code de la santé publique.",
-    "probleme": "La chambre disciplinaire de l’ordre des médecins, saisie d’une plainte contre un médecin pour un dépassement d’honoraires, doit-elle examiner le comportement de ce médecin résultant du recours à un cabinet de recouvrement pour en obtenir le paiement ?",
-    "solution": "Oui. Le Conseil d’État juge que la chambre n’a pas inexactement qualifié les faits en estimant que le supplément de 12 euros n’était pas, en lui-même, contraire à l’article R. 4127-53 du code de la santé publique. Mais elle a entaché sa décision d’insuffisance de motivation et d’erreur de droit en s’abstenant de se prononcer sur le comportement éventuellement fautif du médecin, dont elle était également saisie par la plainte, résultant du mandatement d’un cabinet de recouvrement dans les circonstances particulières de l’espèce. La décision est annulée et l’affaire lui est renvoyée.",
+    "date": "26 octobre 2001",
+    "dateISO": "2001-10-26",
+    "numero": "n° 197018",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "Le délai de retrait d’une décision créatrice de droits",
+    "faits": "Une autorité administrative retire une décision individuelle favorable plusieurs années après son adoption. Le bénéficiaire conteste ce retrait.",
+    "probleme": "Dans quel délai l’administration peut-elle retirer une décision individuelle explicite créatrice de droits et illégale ?",
+    "solution": "Le Conseil d’État juge que, sauf texte contraire ou demande du bénéficiaire, l’administration ne peut retirer une telle décision que dans les quatre mois suivant son adoption.",
     "notions": [
       {
-        "terme": "Dépassement d’honoraires",
-        "definition": "Somme demandée au patient au-delà du tarif conventionnel de l’acte médical."
+        "terme": "Décision créatrice de droits",
+        "definition": "Décision individuelle qui confère à son bénéficiaire un avantage juridique stable."
       },
       {
-        "terme": "Chambre disciplinaire nationale de l’ordre des médecins",
-        "definition": "Juridiction disciplinaire de second degré compétente pour connaître des appels contre les décisions des chambres disciplinaires de première instance."
-      },
-      {
-        "terme": "Article R. 4127-53 du code de la santé publique",
-        "definition": "Disposition du code de déontologie médicale qui encadre les honoraires du médecin et interdit tout mode de rémunération contraire à la dignité de la profession."
+        "terme": "Retrait",
+        "definition": "Disparition rétroactive d’un acte administratif par l’administration qui l’a pris."
       }
     ],
-    "portee": "L’arrêt rappelle que la juridiction disciplinaire doit répondre à l’ensemble des griefs soulevés par le plaignant : le recours à un cabinet de recouvrement agressif peut constituer un comportement fautif distinct du dépassement d’honoraires lui-même.",
+    "portee": "Ternon fixe un délai de quatre mois pour le retrait d’une décision individuelle explicite créatrice de droits illégale.",
     "quiz": {
-      "question": "Sur quel point le Conseil d’État censure-t-il la décision de la chambre disciplinaire nationale ?",
+      "question": "Quel délai Ternon fixe-t-il pour retirer une décision individuelle explicite créatrice de droits illégale ?",
       "options": [
-        "Le supplément d’honoraires de 12 euros était contraire à l’article R. 4127-53 du code de la santé publique",
-        "Le médecin n’avait pas à informer son patient du dépassement pratiqué",
-        "La chambre n’a pas examiné le comportement du médecin résultant du recours à un cabinet de recouvrement pour recouvrer le dépassement"
+        "Quatre mois à compter de son adoption, sauf exception",
+        "Un an dans tous les cas",
+        "Aucun délai"
       ],
-      "bonne": 2,
-      "explication": "Le dépassement était licite en lui-même, mais la plainte dénonçait aussi les méthodes de recouvrement du médecin : la chambre devait se prononcer sur ce grief."
+      "bonne": 0,
+      "explication": "Le retrait n’est possible que dans les quatre mois, sous réserve des exceptions prévues."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2023-10-26/452787"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/2001-10-26/197018"
     }
   },
   {
-    "id": "ce-2022-10-27-465885",
-    "nom": "M. Q C",
-    "kind": "Avis",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "27 octobre 2022",
-    "dateISO": "2022-10-27",
-    "numero": "n° 465885",
-    "matiere": "Droit des étrangers",
-    "matiereKey": "etrangers",
-    "titre": "Demande d’asile en procédure normale : un refus contestable",
-    "faits": "M. C a fait l’objet d’une décision de transfert vers l’État membre responsable de sa demande d’asile, puis a demandé au préfet de police que sa demande soit enregistrée en « procédure normale ». Le préfet a refusé ; M. C en demande l’annulation et une injonction d’enregistrement. Le tribunal administratif de Paris demande au Conseil d’État si un tel refus constitue une décision susceptible de recours.",
-    "probleme": "Lorsqu’un demandeur d’asile faisant l’objet d’une décision de transfert demande que sa demande soit instruite en « procédure normale », le refus opposé par le préfet peut-il être contesté devant le juge ?",
-    "solution": "Le Conseil d’État répond que le demandeur doit être regardé comme demandant à l’État français de reconnaître sa compétence pour examiner sa demande et de lui délivrer une attestation de dépôt : le refus opposé constitue une décision susceptible de recours. Toutefois, les conclusions d’annulation sont irrecevables s’il apparaît, en l’absence de circonstances de fait ou de droit nouvelles, pertinentes et postérieures à la décision de transfert, que ce refus se borne à confirmer le refus de faire application de la clause discrétionnaire de l’article 17 du règlement (UE) n° 604/2013, nécessairement inclus dans la décision de transfert. Il en va ainsi lorsque le demandeur soutient, sans l’établir, qu’il n’était pas en fuite et que le délai de transfert n’a pas été prolongé.",
+    "id": "ce-1995-10-27-136727",
+    "nom": "Commune de Morsang-sur-Orge",
+    "kind": "Arrêt",
+    "court": "Conseil d’État, Assemblée",
+    "courtShort": "CE, Ass.",
+    "date": "27 octobre 1995",
+    "dateISO": "1995-10-27",
+    "numero": "n° 136727",
+    "matiere": "Libertés publiques",
+    "matiereKey": "liberte",
+    "titre": "La dignité humaine, composante de l’ordre public",
+    "faits": "Le maire interdit un spectacle de lancer de nains dans une discothèque. Les organisateurs contestent l’interdiction, en l’absence de circonstances locales particulières.",
+    "probleme": "Le maire peut-il interdire une attraction portant atteinte à la dignité humaine même sans circonstances locales particulières ?",
+    "solution": "Le Conseil d’État juge que le respect de la dignité de la personne humaine est une composante de l’ordre public et que l’attraction peut être interdite sur ce fondement.",
     "notions": [
       {
-        "terme": "Règlement (UE) n° 604/2013",
-        "definition": "Règlement dit « Dublin III », qui détermine l’État membre responsable de l’examen d’une demande de protection internationale."
+        "terme": "Ordre public",
+        "definition": "Ensemble des exigences que l’autorité de police peut protéger, notamment la sécurité, la tranquillité et la salubrité publiques."
       },
       {
-        "terme": "Clause discrétionnaire",
-        "definition": "Faculté pour un État membre de décider d’examiner une demande d’asile qui ne lui incombe pas en application des critères du règlement."
-      },
-      {
-        "terme": "Décision de transfert",
-        "definition": "Décision par laquelle l’État français ordonne le transfert d’un demandeur d’asile vers l’État membre responsable de sa demande."
+        "terme": "Dignité de la personne humaine",
+        "definition": "Principe protégeant la personne contre les traitements qui portent atteinte à sa valeur intrinsèque."
       }
     ],
-    "portee": "L’avis admet en principe un recours contre le refus d’enregistrer une demande d’asile en procédure normale, mais le déclare irrecevable lorsqu’il ne fait que confirmer la décision de transfert.",
+    "portee": "Morsang-sur-Orge ajoute la dignité humaine aux composantes de l’ordre public pouvant justifier une mesure de police.",
     "quiz": {
-      "question": "Quelle solution le Conseil d’État retient-il pour le refus d’enregistrer une demande d’asile en « procédure normale » ?",
+      "question": "La dignité humaine peut-elle justifier une mesure de police sans circonstances locales particulières ?",
       "options": [
-        "Le refus est un acte préparatoire insusceptible de tout recours",
-        "Le refus est une décision susceptible de recours, mais le recours est irrecevable s’il ne fait que confirmer la décision de transfert, faute de circonstances nouvelles",
-        "Le refus est toujours susceptible d’annulation, dès lors que le demandeur n’a pas encore été transféré"
+        "Oui, elle constitue une composante de l’ordre public",
+        "Non, jamais",
+        "Oui, mais seulement sur décision du Parlement"
       ],
-      "bonne": 1,
-      "explication": "Le refus est bien une décision, mais il confirme la décision de transfert lorsqu’aucune circonstance nouvelle, pertinente et postérieure ne justifie un réexamen."
+      "bonne": 0,
+      "explication": "Le Conseil d’État reconnaît la dignité humaine comme composante de l’ordre public."
     },
     "source": {
-      "label": "Avis — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2022-10-27/465885"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/1995-10-27/136727"
     }
   },
   {
@@ -14543,48 +14451,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2021-11-19-437141",
-    "nom": "Association ELENA France et autres",
-    "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "19 novembre 2021",
-    "dateISO": "2021-11-19",
-    "numero": "n° 437141",
-    "matiere": "Droit des étrangers",
-    "matiereKey": "etrangers",
-    "titre": "Pays d’origine sûrs : quand le juge peut abroger un règlement",
-    "faits": "Par une délibération du 5 novembre 2019, le conseil d’administration de l’OFPRA a fixé la liste des pays d’origine sûrs. L’association des avocats ELENA France et d’autres, puis l’association Ardhis et d’autres, ont demandé l’annulation pour excès de pouvoir de cette délibération et, en cours d’instance, son abrogation en ce qui concerne l’Arménie, la Géorgie et le Sénégal. Par une décision du 2 juillet 2021, le Conseil d’État a annulé la délibération en tant qu’elle maintenait le Bénin, le Sénégal et le Ghana sur la liste, et a renvoyé à la section du contentieux les conclusions à fin d’abrogation.",
-    "probleme": "Lorsqu’il est saisi de conclusions à fin d’annulation d’un acte réglementaire et, à titre subsidiaire, de conclusions à fin d’abrogation fondées sur un changement de circonstances, selon quel office le juge de l’excès de pouvoir statue-t-il ?",
-    "solution": "Lorsqu’il est saisi de conclusions tendant à l’annulation d’un acte réglementaire, le juge de l’excès de pouvoir apprécie la légalité de cet acte à la date de son édiction et, s’il le juge illégal, en prononce l’annulation. Saisi aussi, à titre subsidiaire, de conclusions à fin d’abrogation fondées sur un changement de circonstances de droit ou de fait postérieur, il statue prioritairement sur les conclusions à fin d’annulation ; s’il n’y fait pas droit et si l’acte n’a pas été abrogé et continue de produire des effets, il se prononce sur les conclusions subsidiaires au regard des règles applicables et des circonstances prévalant à la date de sa décision. S’il constate un changement de circonstances tel que l’acte est devenu illégal, il en prononce l’abrogation et peut, eu égard à l’objet et à la portée de l’acte, aux conditions de son élaboration et aux intérêts en présence, décider que l’abrogation ne prendra effet qu’à une date ultérieure qu’il détermine. En l’espèce, la situation en Arménie, après le cessez-le-feu de novembre 2020 et les élections législatives de juin 2021, et celle de la Géorgie ne se sont pas dégradées au point de rendre illégal le maintien de ces pays sur la liste ; les conclusions concernant l’Inde, présentées après le rejet des conclusions en annulation, sont irrecevables.",
+    "id": "cjce-1991-11-19-francovich",
+    "nom": "Francovich",
+    "kind": "Arrêt",
+    "court": "Cour de justice des Communautés européennes",
+    "courtShort": "CJCE",
+    "date": "19 novembre 1991",
+    "dateISO": "1991-11-19",
+    "numero": "aff. jointes C-6/90 et C-9/90",
+    "matiere": "Droit européen",
+    "matiereKey": "europeen",
+    "titre": "La responsabilité d’un État pour violation du droit de l’Union",
+    "faits": "Des salariés n’obtiennent pas le paiement de leurs salaires après la défaillance de leur employeur. L’Italie n’a pas transposé à temps une directive prévoyant la protection de ces travailleurs.",
+    "probleme": "Un particulier peut-il obtenir réparation d’un État membre qui n’a pas transposé une directive lui conférant des droits ?",
+    "solution": "La Cour juge que la responsabilité de l’État peut être engagée si la directive vise à conférer des droits, si leur contenu est identifiable et si un lien de causalité relie la violation au dommage.",
     "notions": [
       {
-        "terme": "Office du juge de l’excès de pouvoir",
-        "definition": "Ensemble des pouvoirs que le juge exerce lorsqu’il est saisi d’un recours pour excès de pouvoir, notamment annuler l’acte illégal ou, dans certaines conditions, l’abroger."
+        "terme": "Transposition",
+        "definition": "Mesures nationales nécessaires pour rendre une directive applicable dans l’ordre juridique d’un État membre."
       },
       {
-        "terme": "Changement de circonstances de droit ou de fait",
-        "definition": "Modification de la situation juridique ou factuelle postérieure à l’édiction d’un acte, qui peut rendre celui-ci illégal et obliger l’administration à l’abroger."
-      },
-      {
-        "terme": "Pays d’origine sûr (article L. 531-25 du CESEDA)",
-        "definition": "Pays pour lequel il peut être démontré, de manière générale et uniforme, qu’il n’y est pas recouru à la persécution, à la torture ou à des traitements inhumains ou dégradants."
+        "terme": "Responsabilité de l’État",
+        "definition": "Obligation de réparer un préjudice causé par la violation d’une obligation juridique."
       }
     ],
-    "portee": "La décision reconnaît au juge de l’excès de pouvoir le pouvoir d’abroger un acte réglementaire devenu illégal par un changement de circonstances, en pouvant différer les effets de cette abrogation dans le temps.",
+    "portee": "Francovich consacre le principe de responsabilité des États membres pour les dommages causés par une violation du droit de l’Union.",
     "quiz": {
-      "question": "Quel est l’office du juge lorsqu’il est saisi à la fois de conclusions en annulation d’un règlement et, à titre subsidiaire, de conclusions en abrogation pour changement de circonstances ?",
+      "question": "Quel manquement fonde la demande d’indemnisation dans Francovich ?",
       "options": [
-        "Il examine d’abord les conclusions à fin d’abrogation, puis, s’il les rejette, celles tendant à l’annulation",
-        "Il ne peut jamais prononcer l’abrogation d’un acte réglementaire, cette compétence appartenant à la seule administration",
-        "Il statue prioritairement sur l’annulation et, s’il la rejette et que l’acte produit encore des effets, se prononce sur l’abrogation au regard des circonstances prévalant à la date de sa décision"
+        "La non-transposition d’une directive destinée à protéger les travailleurs",
+        "L’annulation d’un contrat entre deux sociétés",
+        "Le refus d’un juge national de saisir la Cour"
       ],
-      "bonne": 2,
-      "explication": "Le juge de l’excès de pouvoir examine d’abord les conclusions en annulation au regard de la légalité à la date de l’édiction ; ce n’est qu’à défaut d’annulation qu’il statue sur l’abrogation, en tenant compte des circonstances actuelles."
+      "bonne": 0,
+      "explication": "Les demandeurs invoquaient le défaut de transposition d’une directive qui devait garantir le paiement de certaines créances salariales."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2021-11-19/437141"
+      "label": "Texte intégral — EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:61990CJ0006"
     }
   },
   {
@@ -14858,48 +14762,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2025-11-26-498385",
-    "nom": "M. A B",
-    "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "26 novembre 2025",
-    "dateISO": "2025-11-26",
-    "numero": "n° 498385",
-    "matiere": "Droit de l’éducation",
-    "matiereKey": "education",
-    "titre": "Discipline universitaire : le juge doit analyser les faits reprochés",
-    "faits": "Le directeur de l’Institut d’études politiques de Paris a engagé des poursuites disciplinaires contre M. B. Par une décision du 20 juillet 2020, la section disciplinaire de l’établissement lui a infligé la sanction de l’exclusion de l’établissement pour une durée de deux ans, exécutoire nonobstant recours. Après plusieurs décisions, dont deux arrêts du Conseil d’État, le Conseil national de l’enseignement supérieur et de la recherche (CNESER), statuant en matière disciplinaire, a prononcé le 12 août 2024 l’annulation de cette décision et infligé à M. B la même sanction de deux ans, à compter du 20 juillet 2020. M. B se pourvoit en cassation.",
-    "probleme": "Le CNESER, statuant en matière disciplinaire, peut-il fonder la sanction d’exclusion d’un étudiant sur la seule matérialité des faits reprochés à l’égard de l’une des plaignantes, sans préciser ni analyser les faits reprochés à l’égard des autres ?",
-    "solution": "Non. Pour juger que M. B avait commis des agissements fautifs justifiant l’exclusion de l’établissement pour deux ans, le CNESER s’est borné à se prononcer sur la matérialité des faits relatifs à l’une des trois étudiantes concernées et a relevé, pour les deux autres, qu’il était reproché à l’intéressé des faits de violence sexuelle et que son conseil n’avait apporté aucun élément nouveau susceptible de remettre en cause ses agissements à l’égard des plaignantes. En statuant ainsi, sans davantage préciser ni analyser les faits reprochés à M. B, le CNESER n’a pas mis le Conseil d’État à même d’exercer le contrôle qui incombe au juge de cassation : sa décision est entachée d’insuffisance de motivation. Elle est annulée et l’affaire lui est renvoyée.",
+    "id": "cass-com-2003-11-26-00-10-243",
+    "nom": "Manoukian",
+    "kind": "Arrêt",
+    "court": "Cour de cassation, chambre commerciale",
+    "courtShort": "Cass. com.",
+    "date": "26 novembre 2003",
+    "dateISO": "2003-11-26",
+    "numero": "n° 00-10.243",
+    "matiere": "Droit civil",
+    "matiereKey": "civil",
+    "titre": "La rupture fautive des pourparlers et le préjudice réparable",
+    "faits": "Une société négocie le rachat d’un fonds de commerce. Les vendeurs rompent les pourparlers et concluent avec un tiers sans en informer le candidat acquéreur.",
+    "probleme": "La victime d’une rupture fautive des pourparlers peut-elle obtenir les bénéfices espérés du contrat non conclu ?",
+    "solution": "La Cour de cassation limite la réparation aux frais engagés pour la négociation et les études préalables. Les gains espérés du contrat et la perte de chance de les réaliser ne sont pas réparables.",
     "notions": [
       {
-        "terme": "Section disciplinaire d’un établissement d’enseignement supérieur",
-        "definition": "Formation juridictionnelle interne à l’établissement, compétente pour sanctionner les manquements des étudiants et des enseignants."
+        "terme": "Pourparlers précontractuels",
+        "definition": "Négociations précédant la conclusion éventuelle d’un contrat."
       },
       {
-        "terme": "CNESER statuant en matière disciplinaire",
-        "definition": "Conseil national de l’enseignement supérieur et de la recherche réuni comme juridiction d’appel des décisions des sections disciplinaires des établissements."
-      },
-      {
-        "terme": "Insuffisance de motivation",
-        "definition": "Vice de la décision qui ne comporte pas les éléments permettant au juge de cassation d’exercer son contrôle, ce qui entraîne son annulation."
+        "terme": "Rupture fautive",
+        "definition": "Fin des négociations dans des circonstances déloyales ou contraires aux exigences de bonne foi."
       }
     ],
-    "portee": "L’arrêt exige du juge disciplinaire d’appel qu’il analyse précisément les faits reprochés lorsqu’il prononce une sanction aussi grave que l’exclusion d’un établissement.",
+    "portee": "Manoukian précise l’étendue du préjudice indemnisable lorsqu’une négociation est rompue fautivement.",
     "quiz": {
-      "question": "Pourquoi la décision du CNESER est-elle annulée ?",
+      "question": "Quels dommages Manoukian permet-il principalement d’indemniser ?",
       "options": [
-        "Parce qu’elle ne précise ni n’analyse les faits reprochés, ce qui ne permet pas au juge de cassation d’exercer son contrôle",
-        "Parce que le CNESER ne pouvait pas prononcer une sanction à compter du 20 juillet 2020",
-        "Parce que la section disciplinaire de l’IEP de Paris avait déjà prononcé la même sanction"
+        "Les frais de négociation et d’études préalables",
+        "Les bénéfices attendus du contrat non conclu",
+        "La valeur totale du contrat espéré"
       ],
       "bonne": 0,
-      "explication": "En se bornant à constater la matérialité des faits pour une seule plaignante et en s’en remettant, pour les deux autres, à l’absence d’éléments nouveaux du conseil de l’étudiant, le CNESER a insuffisamment motivé sa décision, sans mettre le Conseil d’État en mesure de contrôler son appréciation."
+      "explication": "La réparation couvre les frais engagés, pas les gains attendus du contrat qui n’a jamais été conclu."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-11-26/498385"
+      "label": "Texte intégral — Cour de cassation",
+      "url": "https://www.courdecassation.fr/decision/6079d3f49ba5988459c59f19"
     }
   },
   {
@@ -15128,48 +15028,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2022-12-02-460100",
-    "nom": "Commune de Biarritz (hôtel du Palais)",
-    "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "2 décembre 2022",
-    "dateISO": "2022-12-02",
-    "numero": "n° 460100",
-    "matiere": "Droit administratif",
-    "matiereKey": "administratif",
-    "titre": "Bail emphytéotique : information des élus et directive « services »",
-    "faits": "La commune de Biarritz, propriétaire de l’hôtel du Palais, autorise en 2018 la signature d’un bail emphytéotique de soixante-quinze ans avec la société d’économie mixte Socomix, dont elle détient alors 68 % du capital. Deux conseillers municipaux d’opposition demandent l’annulation de la délibération du conseil municipal approuvant ce bail. Le tribunal administratif de Pau, puis la cour administrative d’appel de Bordeaux, rejettent leurs demandes.",
-    "probleme": "L’approbation d’un bail emphytéotique portant sur un bien du domaine privé communal est-elle soumise aux obligations de publicité et de mise en concurrence de la directive « services », et les conseillers municipaux ont-ils été suffisamment informés ?",
-    "solution": "Le Conseil d’État juge que les conseillers municipaux ont été suffisamment informés : la convocation était accompagnée de l’avis du service des domaines et d’une note explicative détaillée, et une réunion d’information s’est tenue avant la séance. Il précise ensuite que l’article 12 de la directive 2006/123/CE, qui impose publicité et mise en concurrence avant la délivrance d’autorisations d’occupation du domaine public, ne s’applique pas aux baux portant sur des biens du domaine privé d’une personne publique, qui ne valent pas autorisation d’accès à une activité de service. Le pourvoi est rejeté.",
+    "id": "cass-reunies-1941-12-02-franck",
+    "nom": "Franck",
+    "kind": "Arrêt",
+    "court": "Cour de cassation, chambres réunies",
+    "courtShort": "Cass., ch. réunies",
+    "date": "2 décembre 1941",
+    "dateISO": "1941-12-02",
+    "numero": "",
+    "matiere": "Droit civil",
+    "matiereKey": "civil",
+    "titre": "La garde d’une chose volée",
+    "faits": "Une automobile est volée puis impliquée dans un accident. La victime recherche la responsabilité de son propriétaire sur le fondement de la garde de la chose.",
+    "probleme": "Le propriétaire reste-t-il gardien d’une chose dont il a été dépossédé par un vol ?",
+    "solution": "La Cour de cassation juge que le propriétaire privé de l’usage, de la direction et du contrôle de son véhicule par le vol n’en avait plus la garde au moment de l’accident.",
     "notions": [
       {
-        "terme": "Bail emphytéotique",
-        "definition": "Bail de longue durée, de dix-huit à quatre-vingt-dix-neuf ans, qui confère au preneur un droit réel sur le bien du bailleur."
+        "terme": "Garde de la chose",
+        "definition": "Pouvoir d’usage, de direction et de contrôle exercé sur une chose."
       },
       {
-        "terme": "Domaine privé",
-        "definition": "Biens appartenant à une personne publique qui ne sont pas affectés à un usage public et sont gérés comme des biens privés."
-      },
-      {
-        "terme": "Note explicative de synthèse",
-        "definition": "Document adressé avec la convocation aux conseillers municipaux des communes de 3 500 habitants et plus pour éclairer les affaires soumises à délibération."
+        "terme": "Responsabilité du fait des choses",
+        "definition": "Responsabilité attachée au rôle de gardien d’une chose ayant causé un dommage."
       }
     ],
-    "portee": "La décision sépare les autorisations d’occupation du domaine public, soumises à publicité et mise en concurrence, des baux sur le domaine privé d’une commune, et rappelle les exigences d’information pesant sur le maire avant une délibération.",
+    "portee": "Franck définit la garde par les pouvoirs effectifs exercés sur la chose, plutôt que par le seul titre de propriété.",
     "quiz": {
-      "question": "Selon le Conseil d’État, la directive « services » impose-t-elle une mise en concurrence avant la conclusion d’un bail emphytéotique sur un bien du domaine privé communal ?",
+      "question": "Quels pouvoirs caractérisent la garde selon l’arrêt Franck ?",
       "options": [
-        "Oui, dès lors que le bail permet une exploitation économique",
-        "Oui, mais seulement si la durée du bail dépasse trente ans",
-        "Non, car un tel bail n’est pas une autorisation d’accès à une activité de service au sens de la directive"
+        "L’usage, la direction et le contrôle",
+        "La propriété, l’assurance et l’entretien",
+        "La possession, l’achat et la revente"
       ],
-      "bonne": 2,
-      "explication": "Les obligations de publicité et de mise en concurrence de l’article 12 de la directive 2006/123/CE concernent les autorisations d’occupation du domaine public ; elles ne s’appliquent pas aux baux portant sur le domaine privé."
+      "bonne": 0,
+      "explication": "Le propriétaire dépossédé par le vol n’avait plus l’usage, la direction ni le contrôle du véhicule."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2022-12-02/460100"
+      "label": "Texte intégral — Cour de cassation",
+      "url": "https://www.courdecassation.fr/decision/export/60793aaa9ba5988459c3c210/1"
     }
   },
   {
@@ -15623,48 +15519,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2024-12-13-465368",
-    "nom": "Société Parc éolien du Chemin Perdu",
-    "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "13 décembre 2024",
-    "dateISO": "2024-12-13",
-    "numero": "n° 465368",
-    "matiere": "Environnement",
-    "matiereKey": "environnement",
-    "titre": "Éoliennes : effet de saturation visuelle et projets refusés",
-    "faits": "La société Parc éolien du Chemin Perdu demande au préfet du Pas-de-Calais l’autorisation environnementale d’exploiter six éoliennes et deux postes de livraison sur le territoire de Febvin-Palfart et de Laires. Le préfet refuse le 5 mars 2021, en retenant notamment un effet de saturation visuelle pour le voisinage, apprécié en tenant compte de cinq autres projets de parcs éoliens du secteur instruits concomitamment. La cour administrative d’appel de Douai rejette la requête de la société, qui se pourvoit en cassation.",
-    "probleme": "L’autorité administrative peut-elle tenir compte de projets de parcs éoliens qu’elle a refusés, mais dont les refus ne sont pas définitifs, pour apprécier l’effet de saturation visuelle et d’encerclement d’un nouveau projet ?",
-    "solution": "Le Conseil d’État juge que l’impact visuel d’un projet, en particulier la saturation visuelle, peut être pris en compte au titre des inconvénients pour la commodité du voisinage. Pour apprécier l’effet d’encerclement, l’administration évalue, au regard de l’ensemble des parcs installés ou autorisés et de la configuration des lieux, l’incidence du projet sur les angles d’occupation et de respiration. Elle peut aussi tenir compte d’autres projets instruits concomitamment qu’elle s’apprête à autoriser, mais elle ne saurait prendre en compte des projets qu’elle a refusés, même si ces refus ne sont pas définitifs. La cour a donc commis une erreur de droit en validant la prise en compte de trois projets refusés.",
+    "id": "cass-crim-1956-12-13-55-05-772",
+    "nom": "Laboube",
+    "kind": "Arrêt",
+    "court": "Cour de cassation, chambre criminelle",
+    "courtShort": "Cass. crim.",
+    "date": "13 décembre 1956",
+    "dateISO": "1956-12-13",
+    "numero": "n° 55-05.772",
+    "matiere": "Droit pénal",
+    "matiereKey": "penal",
+    "titre": "La responsabilité pénale du mineur et le discernement",
+    "faits": "Un enfant de six ans est impliqué dans des blessures involontaires. La juridiction doit déterminer s’il peut être déclaré pénalement responsable et faire l’objet d’une mesure éducative.",
+    "probleme": "La responsabilité pénale d’un mineur suppose-t-elle qu’il ait eu le discernement nécessaire au moment des faits ?",
+    "solution": "La Cour de cassation affirme que toute infraction suppose que son auteur ait agi avec intelligence et volonté. Un mineur dépourvu de discernement ne peut être déclaré pénalement responsable.",
     "notions": [
       {
-        "terme": "Effet de saturation visuelle",
-        "definition": "Phénomène par lequel la multiplication des éoliennes dans un paysage en réduit la qualité et le caractère ouvert pour le voisinage."
+        "terme": "Discernement",
+        "definition": "Aptitude à comprendre la portée de ses actes et à agir en connaissance de cause."
       },
       {
-        "terme": "Effet d’encerclement",
-        "definition": "Situation dans laquelle les parcs éoliens installés ou autorisés réduisent fortement les angles de vue sans éolienne depuis un point de vue donné."
-      },
-      {
-        "terme": "Autorisation environnementale",
-        "definition": "Autorisation unique délivrée par l’État pour les installations, comme les parcs éoliens, qui peuvent présenter des dangers ou inconvénients pour l’environnement ou le voisinage."
+        "terme": "Élément moral",
+        "definition": "Dimension psychologique de l’infraction, qui suppose selon les cas intention, faute ou volonté."
       }
     ],
-    "portee": "La décision encadre l’appréciation de la saturation visuelle des paysages par les parcs éoliens : seuls les parcs installés, autorisés ou en cours d’instruction comptent, à l’exclusion des projets refusés.",
+    "portee": "Laboube place le discernement au cœur de la responsabilité pénale des mineurs.",
     "quiz": {
-      "question": "Quels projets de parcs éoliens l’administration peut-elle prendre en compte pour apprécier l’effet de saturation visuelle ?",
+      "question": "Quel élément la Cour exige-t-elle pour retenir la responsabilité pénale d’un mineur ?",
       "options": [
-        "Tous les projets, y compris ceux qu’elle a refusés",
-        "Les parcs installés ou autorisés, et les projets en cours d’instruction qu’elle s’apprête à autoriser",
-        "Uniquement les parcs effectivement installés, à l’exclusion des projets autorisés"
+        "Qu’il ait agi avec intelligence et volonté",
+        "Qu’il ait atteint dix-huit ans",
+        "Qu’il ait reconnu les faits"
       ],
-      "bonne": 1,
-      "explication": "L’administration tient compte des parcs installés ou autorisés et, le cas échéant, des autres projets instruits concomitamment qu’elle s’apprête à autoriser ; les projets refusés sont exclus, même si le refus n’est pas définitif."
+      "bonne": 0,
+      "explication": "La responsabilité pénale suppose que le mineur ait eu le discernement requis."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2024-12-13/465368"
+      "label": "Texte intégral — Cour de cassation",
+      "url": "https://www.courdecassation.fr/decision/export/6079a8829ba5988459c4daf4/1"
     }
   },
   {
@@ -15848,48 +15740,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2024-12-18-490711",
-    "nom": "M. G et autres (permis de construire de Villennes-sur-Seine)",
+    "id": "ce-2002-12-18-233618",
+    "nom": "Duvignères",
     "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "18 décembre 2024",
-    "dateISO": "2024-12-18",
-    "numero": "n° 490711",
-    "matiere": "Urbanisme et aménagement",
-    "matiereKey": "urbanisme",
-    "titre": "Un permis modificatif ne régularise pas un permis obtenu par fraude",
-    "faits": "Le maire de Villennes-sur-Seine délivre le 10 mai 2022 à la société HLM Immobilière 3F un permis de construire pour changer la destination d’un bâtiment et créer douze logements. Des voisins contestent ce permis, en soutenant que la société a présenté de façon intentionnelle des informations erronées sur le terrain d’assiette du projet, de nature à tromper l’administration. Pendant l’instance, le maire délivre le 17 février 2023 un permis modificatif qui corrige ces informations. Le tribunal administratif de Versailles rejette la demande des voisins, en jugeant le moyen tiré de la fraude inopérant du fait de ce permis modificatif.",
-    "probleme": "Un permis de construire modificatif peut-il régulariser l’illégalité d’un permis initial obtenu par fraude et rendre inopérant le moyen tiré de cette fraude ?",
-    "solution": "Le Conseil d’État rappelle que l’illégalité d’un permis initial peut être régularisée par la délivrance d’un permis modificatif lorsque celui-ci assure le respect des règles de fond et des formalités applicables. Toutefois, lorsqu’un permis de construire a été obtenu par fraude, cette illégalité n’est pas de nature à être régularisée par un permis modificatif : elle peut être utilement invoquée à l’appui d’un recours contre le permis initial, alors même qu’un permis modificatif a été délivré. Le tribunal a donc commis une erreur de droit en écartant le moyen tiré de la fraude.",
+    "court": "Conseil d’État, Section",
+    "courtShort": "CE, Sect.",
+    "date": "18 décembre 2002",
+    "dateISO": "2002-12-18",
+    "numero": "n° 233618",
+    "matiere": "Droit administratif",
+    "matiereKey": "administratif",
+    "titre": "Le recours contre les dispositions impératives d’une circulaire",
+    "faits": "Une justiciable conteste le refus d’abroger une circulaire relative au calcul des ressources pour l’aide juridictionnelle. La circulaire reprend une règle réglementaire contestée.",
+    "probleme": "Quelles dispositions d’une circulaire peuvent faire l’objet d’un recours pour excès de pouvoir ?",
+    "solution": "Le Conseil d’État juge recevable le recours contre les dispositions impératives à caractère général d’une circulaire. Il contrôle ensuite leur légalité et annule le refus d’abroger la règle illégale.",
     "notions": [
       {
-        "terme": "Permis de construire modificatif",
-        "definition": "Permis qui modifie un permis de construire délivré antérieurement et permet, dans certains cas, de régulariser des illégalités affectant le permis initial."
+        "terme": "Circulaire",
+        "definition": "Instruction par laquelle une autorité administrative précise la manière dont ses services doivent appliquer les textes."
       },
       {
-        "terme": "Fraude",
-        "definition": "Manœuvres ou informations intentionnellement erronées destinées à tromper l’administration pour obtenir une décision qu’elle n’aurait pas prise autrement."
-      },
-      {
-        "terme": "Régularisation",
-        "definition": "Mesure qui supprime l’illégalité d’une décision administrative en cours d’instance, de sorte que cette illégalité ne peut plus être invoquée."
+        "terme": "Dispositions impératives",
+        "definition": "Énoncés qui imposent une règle obligatoire et produisent des effets juridiques."
       }
     ],
-    "portee": "La décision rappelle que la fraude fait échec à la régularisation : un permis modificatif ne peut couvrir un permis initial obtenu au moyen d’informations intentionnellement erronées.",
+    "portee": "Duvignères remplace le critère de l’ajout de règle par celui du caractère impératif des dispositions contestées.",
     "quiz": {
-      "question": "Quelle est la conséquence de la fraude sur la régularisation d’un permis de construire ?",
+      "question": "Quelle circulaire peut être contestée par un recours pour excès de pouvoir selon Duvignères ?",
       "options": [
-        "Le permis modificatif régularise la fraude s’il est délivré avant le jugement",
-        "La fraude est sans incidence dès lors que le permis est modifié en cours d’instance",
-        "Un permis modificatif ne peut pas régulariser le permis initial obtenu par fraude, dont l’illégalité reste invocable"
+        "Celle qui contient des dispositions impératives à caractère général",
+        "Toute circulaire, même purement informative",
+        "Aucune circulaire"
       ],
-      "bonne": 2,
-      "explication": "Lorsqu’un permis a été obtenu par fraude, l’illégalité qui en résulte ne peut être régularisée par un permis modificatif : elle peut être invoquée à l’appui du recours contre le permis initial."
+      "bonne": 0,
+      "explication": "Le recours est ouvert contre les dispositions impératives à caractère général."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2024-12-18/490711"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://conseil-etat.fr/fr/arianeweb/CE/decision/2002-12-18/233618"
     }
   },
   {
@@ -16073,48 +15961,44 @@ window.ARRETS = [
     }
   },
   {
-    "id": "ce-2025-12-23-487950",
-    "nom": "Musée Rodin (communication de numérisations d’œuvres)",
+    "id": "ce-2011-12-23-335033",
+    "nom": "Danthony",
     "kind": "Décision",
-    "court": "Conseil d’État",
-    "courtShort": "CE",
-    "date": "23 décembre 2025",
-    "dateISO": "2025-12-23",
-    "numero": "n° 487950",
+    "court": "Conseil d’État, Assemblée",
+    "courtShort": "CE, Ass.",
+    "date": "23 décembre 2011",
+    "dateISO": "2011-12-23",
+    "numero": "n° 335033",
     "matiere": "Droit administratif",
     "matiereKey": "administratif",
-    "titre": "Numérisation d’œuvres d’un musée : pas un document administratif",
-    "faits": "Entre 2010 et 2013, le musée Rodin numérise en trois dimensions des œuvres de ses collections. M. B demande la communication des fichiers obtenus : les « rendus » n° 1, qui contiennent les coordonnées d’un nuage de points, et les « rendus » n° 2 à 5, qui permettent de visualiser les œuvres. Après le refus du musée, le tribunal administratif de Paris enjoint la communication des rendus n° 2 à 5 et rejette le surplus de la demande, portant sur les rendus n° 1. M. B se pourvoit en cassation.",
-    "probleme": "Les reproductions numériques en trois dimensions d’œuvres appartenant aux collections d’un musée public constituent-elles des documents administratifs communicables au titre de la liberté d’accès aux documents administratifs ?",
-    "solution": "Le Conseil d’État juge que les œuvres appartenant aux collections d’un musée de France ne constituent pas des documents administratifs, non plus que leur reproduction, même numérique. Elles ne peuvent donc faire l’objet d’une communication sur le fondement du code des relations entre le public et l’administration. Les « rendus » n° 1, qui contiennent les données issues de la numérisation des œuvres, sont au nombre de ces reproductions et ne peuvent être réclamés comme documents administratifs. Ce motif d’ordre public, qui procède du champ d’application de la loi, est substitué au motif retenu par le tribunal ; le pourvoi est rejeté.",
+    "titre": "Quand un vice de procédure entraîne-t-il l’annulation ?",
+    "faits": "Un agent public conteste une décision prise au terme d’une procédure de consultation. Il soutient que les irrégularités affectant cette procédure rendent la décision illégale.",
+    "probleme": "Toute irrégularité dans une procédure administrative entraîne-t-elle l’annulation de la décision ?",
+    "solution": "Le Conseil d’État juge qu’un vice de procédure entraîne l’annulation s’il a pu influencer le sens de la décision ou s’il a privé les intéressés d’une garantie, sous réserve des exceptions prévues.",
     "notions": [
       {
-        "terme": "Document administratif",
-        "definition": "Document produit ou reçu dans le cadre d’une mission de service public, quel que soit son support, et en principe communicable à toute personne qui le demande."
+        "terme": "Vice de procédure",
+        "definition": "Irrégularité affectant une étape procédurale précédant l’adoption d’une décision."
       },
       {
-        "terme": "Liberté d’accès aux documents administratifs",
-        "definition": "Droit, garanti par le code des relations entre le public et l’administration, d’obtenir communication des documents administratifs, sous certaines réserves."
-      },
-      {
-        "terme": "Substitution de motif",
-        "definition": "Faculté pour le juge de remplacer le motif retenu par l’administration ou par le juge du fond par un motif d’ordre public qui justifie la même décision."
+        "terme": "Garantie",
+        "definition": "Protection procédurale accordée aux personnes concernées par l’action administrative."
       }
     ],
-    "portee": "La décision exclut du champ des documents administratifs les œuvres des collections publiques et leurs reproductions numériques, y compris les fichiers de données issus de leur numérisation en trois dimensions.",
+    "portee": "Danthony fixe un critère concret pour apprécier les conséquences d’un vice de procédure en contentieux administratif.",
     "quiz": {
-      "question": "Pourquoi les « rendus » n° 1 ne peuvent-ils pas être obtenus sur le fondement du code des relations entre le public et l’administration ?",
+      "question": "Quand un vice de procédure justifie-t-il l’annulation selon Danthony ?",
       "options": [
-        "Parce qu’ils constituent la reproduction numérique d’œuvres appartenant aux collections du musée, qui ne sont pas des documents administratifs",
-        "Parce qu’ils sont couverts par le secret industriel et commercial",
-        "Parce que le musée Rodin n’est pas une administration au sens de ce code"
+        "S’il a pu influencer la décision ou privé les intéressés d’une garantie",
+        "Dans tous les cas, quelle que soit sa portée",
+        "Uniquement si l’administration reconnaît son erreur"
       ],
       "bonne": 0,
-      "explication": "Les œuvres des collections d’un musée de France et leur reproduction, même numérique, ne sont pas des documents administratifs : elles échappent donc à la communication prévue par le code des relations entre le public et l’administration."
+      "explication": "Le juge recherche l’influence possible du vice ou la privation d’une garantie."
     },
     "source": {
-      "label": "Texte intégral — Conseil d’État (ArianeWeb)",
-      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-12-23/487950"
+      "label": "Texte intégral — Conseil d’État",
+      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2011-12-23/335033"
     }
   },
   {

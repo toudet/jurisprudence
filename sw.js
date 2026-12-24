@@ -1,14 +1,15 @@
-var CACHE = 'jurisprudence-du-jour-v25';
+var CACHE_PREFIX = 'jurisprudence-du-jour-';
+var CACHE = 'jurisprudence-du-jour-v27';
 var ASSETS = [
   './',
   './index.html',
-  './styles.css?v=24',
+  './styles.css?v=25',
   './data.js',
-  './data-loader.js?v=1',
-  './curriculum.js?v=22',
-  './app.js?v=23',
-  './icon.svg?v=11',
-  './app.json?v=11'
+  './data-loader.js?v=3',
+  './curriculum.js?v=23',
+  './app.js?v=25',
+  './icon.svg?v=12',
+  './app.json?v=12'
 ];
 
 self.addEventListener('install', function (event) {
@@ -25,7 +26,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (key) {
-        return key !== CACHE;
+        return key.indexOf(CACHE_PREFIX) === 0 && key !== CACHE;
       }).map(function (key) {
         return caches.delete(key);
       }));

@@ -6,17 +6,17 @@
   <title>Jurisprudence du jour — L’arrêt quotidien des étudiants en droit</title>
   <meta name="description" content="Chaque jour, une décision de justice datée du même jour, expliquée aux étudiants en droit : faits, problème de droit, solution, portée.">
   <meta name="theme-color" content="#f3efe5">
-  <link rel="manifest" href="app.json?v=11">
-  <link rel="icon" href="icon.svg?v=11" type="image/svg+xml">
+  <link rel="manifest" href="app.json?v=12">
+  <link rel="icon" href="icon.svg?v=12" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="./" aria-label="Jurisprudence du jour, accueil">
-      <img class="brand-mark" src="icon.svg?v=11" alt="" aria-hidden="true">
+      <img class="brand-mark" src="icon.svg?v=12" alt="" aria-hidden="true">
       <span class="brand-name">Jurisprudence du jour</span>
     </a>
     <div class="header-meta">
@@ -140,15 +140,28 @@
         <p class="seals-intro">Chaque sceau s’obtient en avançant dans l’application.</p>
         <ul class="seals-list" id="badges-list"></ul>
       </div>
-      <p class="prog-note">Vos points, votre série et vos sceaux sont enregistrés dans ce navigateur. Ils ne sont pas transmis ailleurs.</p>
+      <div class="progression-transfer">
+        <h3 class="seals-title">Transférer ma progression</h3>
+        <p class="revision-intro">Exportez une sauvegarde pour la restaurer sur un autre appareil. Elle contient uniquement vos points, quiz, arrêts vus, révisions et sceaux.</p>
+        <div class="transfer-actions">
+          <button type="button" class="btn btn-outline" id="progress-export">Exporter ma progression</button>
+          <button type="button" class="btn btn-ghost" id="progress-import-file-trigger">Importer une sauvegarde</button>
+          <input type="file" id="progress-import-file" accept="application/json,.json" hidden>
+        </div>
+        <label class="transfer-label" for="progress-import-text">Ou collez le contenu JSON d’une sauvegarde</label>
+        <textarea id="progress-import-text" rows="5" spellcheck="false" autocomplete="off"></textarea>
+        <button type="button" class="btn btn-ghost" id="progress-import-text-button">Restaurer le JSON collé</button>
+        <p class="transfer-status" id="progress-transfer-status" role="status"></p>
+      </div>
+      <p class="prog-note">Vos points, votre série et vos sceaux sont enregistrés sur cet appareil et ne sont pas transmis avec les mises à jour du contenu.</p>
     </section>
 
     <section class="notify" aria-labelledby="notify-title">
       <div class="notify-text">
         <p class="section-label">Notification</p>
         <h2 class="section-title" id="notify-title">L’arrêt du jour, chaque matin.</h2>
-        <p>Choisissez une heure. Une notification vous transmet l’arrêt du jour avec son principe et sa référence.</p>
-        <p class="notify-note">La notification est envoyée lorsque cette page est ouverte dans votre navigateur, ou lorsque l’application est installée sur votre appareil. Pour une alerte même application fermée, une version avec serveur est nécessaire.</p>
+        <p>Choisissez une heure pour recevoir un rappel quotidien vous invitant à découvrir l’arrêt du jour.</p>
+        <p class="notify-note">Dans l’application iOS, le rappel est planifié localement et reste disponible même si l’application est fermée. Sur le site web, la page doit rester ouverte. Le rappel ne contient aucune donnée sur votre progression.</p>
       </div>
       <div class="notify-controls">
         <label class="time-field">
@@ -196,7 +209,8 @@
     <p>Sources : <a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener">Légifrance</a>, <a href="https://www.conseil-etat.fr" target="_blank" rel="noopener">Conseil d’État</a>, <a href="https://www.conseil-constitutionnel.fr" target="_blank" rel="noopener">Conseil constitutionnel</a>, <a href="https://www.courdecassation.fr" target="_blank" rel="noopener">Cour de cassation</a>, <a href="https://eur-lex.europa.eu" target="_blank" rel="noopener">EUR-Lex</a>.</p>
   </footer>
 
+  <!-- Capacitor bridge is inserted into the packaged app only. -->
   <script src="data.js"></script>
-  <script src="data-loader.js?v=1"></script>
+  <script src="data-loader.js?v=3"></script>
 </body>
 </html>

@@ -1191,6 +1191,63 @@ input:focus-visible,
   margin-top: -6px;
 }
 
+.progression-transfer {
+  grid-column: 1 / -1;
+  padding: clamp(22px, 3vw, 32px);
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(35, 43, 48, 0.04);
+}
+
+.progression-transfer .seals-title {
+  margin-bottom: 8px;
+}
+
+.transfer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.transfer-label {
+  display: block;
+  margin: 18px 0 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+#progress-import-text {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  margin-bottom: 10px;
+  padding: 10px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.transfer-status {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.transfer-status[data-state="warn"] {
+  color: #7a2c25;
+}
+
+.transfer-status[data-state="ok"] {
+  color: #2c5a4c;
+}
+
 .seals-title {
   font-family: var(--serif);
   font-size: 1.5rem;

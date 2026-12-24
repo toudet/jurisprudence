@@ -17,7 +17,7 @@
     if (ja !== jb) return ja < jb ? -1 : 1;
     return a.dateISO < b.dateISO ? -1 : a.dateISO > b.dateISO ? 1 : 0;
   });
-  var ID_REMAPS = window.ARRET_ID_REMAPS || {};
+  var ID_REMAPS = window.ARRET_ID_REMAPS || Object.create(null);
 
   var POINTS_ARRET = 10;
   var POINTS_QUIZ = 20;
@@ -107,6 +107,25 @@
     return { points: 0, serie: 0, meilleureSerie: 0, dernierJour: '', vus: [], quiz: {}, revisions: {}, badges: [] };
   }
 
+  function possedeRemappage(id) {
+    return Object.prototype.hasOwnProperty.call(ID_REMAPS, id);
+  }
+
+  function migrerId(id) {
+    return possedeRemappage(id) ? ID_REMAPS[id] : id;
+  }
+
+  function remapperClesProgression(valeurs) {
+    var resultat = Object.create(null);
+    Object.keys(valeurs).forEach(function (id) {
+      var nouvelId = migrerId(id);
+      if (nouvelId === id || !Object.prototype.hasOwnProperty.call(resultat, nouvelId)) {
+        resultat[nouvelId] = valeurs[id];
+      }
+    });
+    return resultat;
+  }
+
   function chargerProgression() {
     try {
       var p = JSON.parse(localStorage.getItem(STORAGE.prog) || 'null');
@@ -119,16 +138,14 @@
       if (!Array.isArray(p.badges)) p.badges = [];
       if (!p.quiz || typeof p.quiz !== 'object') p.quiz = {};
       if (!p.revisions || typeof p.revisions !== 'object' || Array.isArray(p.revisions)) p.revisions = {};
-      var anciensIds = Object.keys(ID_REMAPS);
-      if (anciensIds.length) {
+      if (Object.keys(ID_REMAPS).length) {
         p.vus = p.vus.map(function (id) {
-          return ID_REMAPS[id] || id;
+          return migrerId(id);
         }).filter(function (id, index, vus) {
           return vus.indexOf(id) === index;
         });
-        anciensIds.forEach(function (id) {
-          delete p.revisions[id];
-        });
+        p.quiz = remapperClesProgression(p.quiz);
+        p.revisions = remapperClesProgression(p.revisions);
       }
       if (typeof p.points !== 'number' || p.points < 0) p.points = 0;
       return p;
@@ -617,7 +634,8 @@
   /* ---------- Notification quotidienne ---------- */
 
   function notifSupportee() {
-    return 'Notification' in window;
+    return !!(window.JurisprudenceNative && window.JurisprudenceNative.isNative) ||
+      'Notification' in window;
   }
 
   function lireReglage() {
@@ -637,15 +655,39 @@
   }
 
   function majInterfaceNotification() {
-    var active = lireReglage() && notifSupportee() && Notification.permission === 'granted';
     var btn = $('notif-toggle');
+    var nativeApp = window.JurisprudenceNative && window.JurisprudenceNative.isNative;
+    $('notif-time').value = lireHeure();
+
+    if (nativeApp) {
+      var activeNative = lireReglage();
+      btn.textContent = activeNative ? 'Désactiver la notification' : 'Activer la notification';
+      btn.setAttribute('aria-pressed', activeNative ? 'true' : 'false');
+      btn.className = activeNative ? 'btn btn-outline' : 'btn btn-solid';
+      window.JurisprudenceNative.checkNotificationPermission().then(function (permission) {
+        if (permission === 'denied') {
+          statut('Notifications bloquées pour cette application. Autorisez-les dans les réglages iOS.', 'warn');
+        } else if (activeNative && permission === 'granted') {
+          statut('Rappel quotidien activé à ' + lireHeure() + '.', 'ok');
+        } else if (activeNative) {
+          statut('Le rappel est activé dans l’application, mais la permission système doit être accordée.', 'warn');
+        } else {
+          statut('Non activée.', '');
+        }
+      }).catch(function (error) {
+        console.error('Impossible de vérifier la permission des notifications locales.', error);
+        statut('Impossible de vérifier la permission des notifications.', 'warn');
+      });
+      return;
+    }
+
+    var active = lireReglage() && notifSupportee() && Notification.permission === 'granted';
     btn.textContent = active ? 'Désactiver la notification' : 'Activer la notification';
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     btn.className = active ? 'btn btn-outline' : 'btn btn-solid';
-    $('notif-time').value = lireHeure();
 
     if (active) {
-      statut('Notification activée : l’arrêt du jour est envoyé à ' + lireHeure() + '.', 'ok');
+      statut('Rappel activé à ' + lireHeure() + ' lorsque la page est ouverte.', 'ok');
     } else if (notifSupportee() && Notification.permission === 'denied') {
       statut('Notifications bloquées pour ce site. Autorisez-les dans les réglages du navigateur, puis réessayez.', 'warn');
     } else {
@@ -654,6 +696,9 @@
   }
 
   function demanderPermission() {
+    if (window.JurisprudenceNative && window.JurisprudenceNative.isNative) {
+      return window.JurisprudenceNative.requestNotificationPermission();
+    }
     if (!notifSupportee()) return Promise.resolve('unsupported');
     if (Notification.permission === 'granted') return Promise.resolve('granted');
     if (Notification.permission === 'denied') return Promise.resolve('denied');
@@ -666,8 +711,8 @@
     var options = {
       body: corps,
       lang: 'fr',
-      icon: 'icon.svg?v=11',
-      badge: 'icon.svg?v=11',
+      icon: 'icon.svg?v=12',
+      badge: 'icon.svg?v=12',
       tag: 'jurisprudence-du-jour'
     };
     try {
@@ -692,6 +737,7 @@
   }
 
   function verifierEnvoi() {
+    if (window.JurisprudenceNative && window.JurisprudenceNative.isNative) return;
     if (!lireReglage() || !notifSupportee() || Notification.permission !== 'granted') return;
     var maintenant = new Date();
     var parties = lireHeure().split(':').map(Number);
@@ -712,6 +758,75 @@
   }
 
   function brancherNotifications() {
+    var nativeApp = window.JurisprudenceNative && window.JurisprudenceNative.isNative;
+    if (nativeApp) {
+      $('notif-toggle').addEventListener('click', function () {
+        var active = lireReglage();
+        if (active) {
+          window.JurisprudenceNative.cancelDailyReminder().then(function () {
+            localStorage.setItem(STORAGE.notif, '0');
+            majInterfaceNotification();
+            statut('Rappel quotidien désactivé.', '');
+          }).catch(function (error) {
+            console.error('Impossible de désactiver le rappel quotidien.', error);
+            statut('Impossible de désactiver le rappel quotidien.', 'warn');
+          });
+          return;
+        }
+
+        demanderPermission().then(function (permission) {
+          if (permission === 'granted') {
+            return window.JurisprudenceNative.scheduleDailyReminder(lireHeure()).then(function () {
+              localStorage.setItem(STORAGE.notif, '1');
+              majInterfaceNotification();
+            });
+          }
+          localStorage.setItem(STORAGE.notif, '0');
+          majInterfaceNotification();
+          if (permission === 'denied') {
+            statut('Autorisez les notifications dans les réglages iOS pour activer le rappel.', 'warn');
+          }
+        }).catch(function (error) {
+          console.error('Impossible de planifier le rappel quotidien.', error);
+          statut('Impossible de planifier le rappel quotidien.', 'warn');
+        });
+      });
+
+      $('notif-test').addEventListener('click', function () {
+        demanderPermission().then(function (permission) {
+          if (permission !== 'granted') {
+            majInterfaceNotification();
+            if (permission === 'denied') {
+              statut('Autorisez les notifications dans les réglages iOS pour essayer le rappel.', 'warn');
+            }
+            return;
+          }
+          return window.JurisprudenceNative.scheduleTestReminder().then(function () {
+            statut('Rappel de test planifié dans quelques secondes.', 'ok');
+          });
+        }).catch(function (error) {
+          console.error('Impossible de planifier le rappel de test.', error);
+          statut('Impossible de planifier le rappel de test.', 'warn');
+        });
+      });
+
+      $('notif-time').addEventListener('change', function (e) {
+        var v = /^\d{2}:\d{2}$/.test(e.target.value) ? e.target.value : '08:00';
+        localStorage.setItem(STORAGE.heure, v);
+        if (!lireReglage()) {
+          majInterfaceNotification();
+          return;
+        }
+        window.JurisprudenceNative.scheduleDailyReminder(v).then(function () {
+          majInterfaceNotification();
+        }).catch(function (error) {
+          console.error('Impossible de replanifier le rappel quotidien.', error);
+          statut('L’heure a été enregistrée, mais le rappel n’a pas pu être replanifié.', 'warn');
+        });
+      });
+      return;
+    }
+
     $('notif-toggle').addEventListener('click', function () {
       var active = lireReglage() && notifSupportee() && Notification.permission === 'granted';
 
@@ -757,6 +872,182 @@
     });
   }
 
+  function progressionExportable() {
+    return {
+      format: 'jurisprudence-du-jour-progression',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      progression: progression
+    };
+  }
+
+  function transfertStatut(texte, etat) {
+    var element = $('progress-transfer-status');
+    element.textContent = texte;
+    if (etat) element.setAttribute('data-state', etat);
+    else element.removeAttribute('data-state');
+  }
+
+  function exporterProgression() {
+    var contenu = JSON.stringify(progressionExportable(), null, 2);
+    $('progress-import-text').value = contenu;
+    var nativeApp = window.JurisprudenceNative && window.JurisprudenceNative.isNative;
+    if (nativeApp) {
+      window.JurisprudenceNative.shareProgress(contenu).then(function () {
+        transfertStatut('Sauvegarde prête à être enregistrée ou envoyée avec la feuille de partage.', 'ok');
+      }).catch(function (error) {
+        console.error('Impossible de partager la sauvegarde de progression.', error);
+        transfertStatut('Impossible de partager la sauvegarde.', 'warn');
+      });
+      return;
+    }
+
+    var blob = new Blob([contenu], { type: 'application/json' });
+    var lien = document.createElement('a');
+    var url = URL.createObjectURL(blob);
+    lien.href = url;
+    lien.download = 'jurisprudence-du-jour-progression.json';
+    lien.click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    transfertStatut('Sauvegarde téléchargée sur cet appareil.', 'ok');
+  }
+
+  function idConnu(id) {
+    return !!trouverArret(id) || possedeRemappage(id);
+  }
+
+  function progressionImportable(valeur) {
+    if (!valeur || valeur.format !== 'jurisprudence-du-jour-progression' ||
+        valeur.version !== 1 || !valeur.progression || typeof valeur.progression !== 'object') {
+      throw new Error('Le fichier n’est pas une sauvegarde de Jurisprudence du jour.');
+    }
+
+    var p = valeur.progression;
+    var integer = function (number) { return Number.isSafeInteger(number) && number >= 0; };
+    var dateValide = function (date) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+      var parsed = new Date(date + 'T00:00:00Z');
+      return !isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+    };
+    if (!integer(p.points) ||
+        !integer(p.serie) ||
+        !integer(p.meilleureSerie) ||
+        p.meilleureSerie < p.serie ||
+        typeof p.dernierJour !== 'string' ||
+        (p.dernierJour && !dateValide(p.dernierJour)) ||
+        !Array.isArray(p.vus) ||
+        p.vus.length > ARRETS.length ||
+        !p.quiz || typeof p.quiz !== 'object' || Array.isArray(p.quiz) ||
+        Object.keys(p.quiz).length > ARRETS.length ||
+        !p.revisions || typeof p.revisions !== 'object' || Array.isArray(p.revisions) ||
+        Object.keys(p.revisions).length > ARRETS.length ||
+        !Array.isArray(p.badges) ||
+        p.badges.length > BADGES.length) {
+      throw new Error('La progression contenue dans le fichier est invalide.');
+    }
+
+    var vus = p.vus.map(function (id) {
+      if (typeof id !== 'string' || !idConnu(id)) throw new Error('La sauvegarde contient un identifiant d’arrêt inconnu.');
+      return migrerId(id);
+    }).filter(function (id, index, ids) { return ids.indexOf(id) === index; });
+
+    var quiz = Object.create(null);
+    Object.keys(p.quiz).forEach(function (id) {
+      if (!idConnu(id) || p.quiz[id] !== true) throw new Error('La sauvegarde contient une réponse de quiz invalide.');
+      quiz[migrerId(id)] = true;
+    });
+
+    var revisions = Object.create(null);
+    Object.keys(p.revisions).forEach(function (id) {
+      if (!idConnu(id) ||
+          ['maitrise', 'revoir', 'renforcer'].indexOf(p.revisions[id]) === -1) {
+        throw new Error('La sauvegarde contient une révision invalide.');
+      }
+      revisions[migrerId(id)] = p.revisions[id];
+    });
+
+    var badgesConnus = BADGES.map(function (badge) { return badge.id; });
+    var badges = p.badges.filter(function (id, index, liste) {
+      if (typeof id !== 'string' || badgesConnus.indexOf(id) === -1) {
+        throw new Error('La sauvegarde contient un sceau inconnu.');
+      }
+      return liste.indexOf(id) === index;
+    });
+
+    return {
+      points: p.points,
+      serie: p.serie,
+      meilleureSerie: p.meilleureSerie,
+      dernierJour: p.dernierJour,
+      vus: vus,
+      quiz: quiz,
+      revisions: revisions,
+      badges: badges
+    };
+  }
+
+  function importerProgressionTexte(text) {
+    try {
+      var sauvegarde;
+      try {
+        sauvegarde = JSON.parse(text);
+      } catch (error) {
+        throw new Error('Le fichier JSON est invalide.');
+      }
+      var progressionRestauree = progressionImportable(sauvegarde);
+      if (!window.confirm('Cette opération remplacera la progression de cet appareil. Continuer ?')) return;
+      localStorage.setItem(STORAGE.prog, JSON.stringify(progressionRestauree));
+      transfertStatut('Progression restaurée.', 'ok');
+      window.location.reload();
+    } catch (error) {
+      console.error('Impossible d’importer la sauvegarde de progression.', error);
+      transfertStatut(error.message || 'Impossible d’importer cette sauvegarde.', 'warn');
+    }
+  }
+
+  function importerProgression(file) {
+    if (!file) return;
+    if (file.size > 100 * 1024) {
+      transfertStatut('Le fichier dépasse la taille maximale de 100 Ko.', 'warn');
+      return;
+    }
+    file.text().then(importerProgressionTexte).catch(function (error) {
+      console.error('Impossible de lire le fichier de sauvegarde.', error);
+      transfertStatut('Impossible de lire le fichier de sauvegarde.', 'warn');
+    });
+  }
+
+  function brancherTransfertProgression() {
+    $('progress-export').addEventListener('click', exporterProgression);
+    $('progress-import-file-trigger').addEventListener('click', function () {
+      $('progress-import-file').click();
+    });
+    $('progress-import-text-button').addEventListener('click', function () {
+      var text = $('progress-import-text').value;
+      if (text.length > 100 * 1024) {
+        transfertStatut('Le contenu dépasse la taille maximale de 100 Ko.', 'warn');
+        return;
+      }
+      importerProgressionTexte(text);
+    });
+    $('progress-import-file').addEventListener('change', function (event) {
+      importerProgression(event.target.files[0]);
+      event.target.value = '';
+    });
+  }
+
+  function brancherLiensExternes() {
+    if (!window.JurisprudenceNative || !window.JurisprudenceNative.isNative) return;
+    document.addEventListener('click', function (event) {
+      var lien = event.target.closest('a[target="_blank"]');
+      if (!lien || !lien.href) return;
+      event.preventDefault();
+      window.JurisprudenceNative.openExternal(lien.href).catch(function (error) {
+        console.error('Impossible d’ouvrir le lien externe.', error);
+      });
+    });
+  }
+
   /* ---------- Démarrage ---------- */
 
   function init() {
@@ -794,16 +1085,28 @@
     majProgression(nouveaux);
     majInterfaceNotification();
     brancherNotifications();
+    brancherTransfertProgression();
+    brancherLiensExternes();
 
-    setInterval(verifierEnvoi, 30000);
+    if (!window.JurisprudenceNative || !window.JurisprudenceNative.isNative) {
+      setInterval(verifierEnvoi, 30000);
+    }
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) verifierEnvoi();
+      if (!document.hidden) {
+        verifierEnvoi();
+        if (window.JurisprudenceNative && window.JurisprudenceNative.isNative) {
+          majInterfaceNotification();
+        }
+      }
     });
-    setTimeout(verifierEnvoi, 1500);
+    if (!window.JurisprudenceNative || !window.JurisprudenceNative.isNative) {
+      setTimeout(verifierEnvoi, 1500);
+    }
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function () { /* mode hors ligne indisponible */ });
+    if ((!window.JurisprudenceNative || !window.JurisprudenceNative.isNative) &&
+        'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function (error) {
+        console.error('Impossible d’enregistrer le service worker.', error);
       });
     }
   }

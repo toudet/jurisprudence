@@ -1,0 +1,25 @@
+{
+  "name": "Jurisprudence du jour",
+  "short_name": "Jurisprudence",
+  "description": "Un grand arrêt expliqué chaque jour aux étudiants en droit.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f1e8",
+  "theme_color": "#f3efe5",
+  "icons": [
+    {
+      "src": "icon.svg?v=11",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg?v=11",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,816 @@
+(function () {
+  'use strict';
+
+  var STORAGE = {
+    notif: 'jurisprudence.notification',
+    heure: 'jurisprudence.heure',
+    last: 'jurisprudence.derniereNotification',
+    prog: 'jurisprudence.progression'
+  };
+
+  var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+  var ARRETS = (window.ARRETS || []).slice().sort(function (a, b) {
+    var ja = a.dateISO.slice(5);
+    var jb = b.dateISO.slice(5);
+    if (ja !== jb) return ja < jb ? -1 : 1;
+    return a.dateISO < b.dateISO ? -1 : a.dateISO > b.dateISO ? 1 : 0;
+  });
+  var ID_REMAPS = window.ARRET_ID_REMAPS || {};
+
+  var POINTS_ARRET = 10;
+  var POINTS_QUIZ = 20;
+  var POINTS_QUIZ_REPRISE = 10;
+
+  var RANGS = [
+    { min: 0, nom: 'Apprenti' },
+    { min: 100, nom: 'Initié' },
+    { min: 250, nom: 'Éclairé' },
+    { min: 500, nom: 'Érudit' },
+    { min: 1000, nom: 'Maître' }
+  ];
+
+  var BADGES = [
+    { id: 'premiere', nom: 'Premier coup de marteau', condition: 'Découvrir l’arrêt du jour', test: function (p) { return p.vus.length >= 1; } },
+    { id: 'cinq', nom: 'Récidiviste de la lecture', condition: 'Découvrir 5 arrêts', test: function (p) { return p.vus.length >= 5; } },
+    { id: 'dix', nom: 'Collectionneur d’arrêts', condition: 'Découvrir 10 arrêts', test: function (p) { return p.vus.length >= 10; } },
+    { id: 'tous', nom: 'Greffier de l’année', condition: 'Découvrir tous les arrêts', test: function (p) { return p.vus.length >= ARRETS.length; } },
+    { id: 'serie3', nom: 'Assiduité sans appel', condition: 'Revenir 3 jours de suite', test: function (p) { return p.meilleureSerie >= 3; } },
+    { id: 'serie7', nom: 'La série fait jurisprudence', condition: 'Revenir 7 jours de suite', test: function (p) { return p.meilleureSerie >= 7; } },
+    { id: 'matieres', nom: 'Tour des tribunaux', condition: 'Un arrêt de droit administratif, de droit civil, de droit constitutionnel et de droit de l’Union européenne', test: function (p) {
+      var vues = {};
+      p.vus.forEach(function (id) {
+        var a = trouverArret(id);
+        if (a) vues[a.matiereKey] = true;
+      });
+      return !!(vues.administratif && vues.civil && vues.constitutionnel && vues.europeen);
+    } },
+    { id: 'quiz5', nom: 'Réponse en délibéré', condition: 'Réussir 5 quiz', test: function (p) { return Object.keys(p.quiz).length >= 5; } },
+    { id: 'quiz15', nom: 'Sphinx du prétoire', condition: 'Réussir 15 quiz', test: function (p) { return Object.keys(p.quiz).length >= 15; } }
+  ];
+
+  var todayIndex = 0;
+  var currentIndex = 0;
+  var quizEssais = 0;
+  var modeRevisionQuiz = false;
+  var progression = null;
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function pad(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function dateKey(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function dateLong(d) {
+    return JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function dateCourte(iso) {
+    try {
+      var d = new Date(iso + 'T00:00:00');
+      var s = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+      return s.replace('.', '');
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function trouverArret(id) {
+    for (var i = 0; i < ARRETS.length; i++) {
+      if (ARRETS[i].id === id) return ARRETS[i];
+    }
+    return null;
+  }
+
+  function indexDuJour() {
+    var now = new Date();
+    var cle = pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    var candidats = [];
+    for (var i = 0; i < ARRETS.length; i++) {
+      if (ARRETS[i].dateISO.slice(5) === cle) candidats.push(i);
+    }
+    if (candidats.length) return candidats[now.getFullYear() % candidats.length];
+    var jour = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    return ((jour % ARRETS.length) + ARRETS.length) % ARRETS.length;
+  }
+
+  /* ---------- Progression et gamification ---------- */
+
+  function progressionParDefaut() {
+    return { points: 0, serie: 0, meilleureSerie: 0, dernierJour: '', vus: [], quiz: {}, revisions: {}, badges: [] };
+  }
+
+  function chargerProgression() {
+    try {
+      var p = JSON.parse(localStorage.getItem(STORAGE.prog) || 'null');
+      if (!p || typeof p !== 'object') return progressionParDefaut();
+      var d = progressionParDefaut();
+      for (var k in d) {
+        if (!(k in p)) p[k] = d[k];
+      }
+      if (!Array.isArray(p.vus)) p.vus = [];
+      if (!Array.isArray(p.badges)) p.badges = [];
+      if (!p.quiz || typeof p.quiz !== 'object') p.quiz = {};
+      if (!p.revisions || typeof p.revisions !== 'object' || Array.isArray(p.revisions)) p.revisions = {};
+      var anciensIds = Object.keys(ID_REMAPS);
+      if (anciensIds.length) {
+        p.vus = p.vus.map(function (id) {
+          return ID_REMAPS[id] || id;
+        }).filter(function (id, index, vus) {
+          return vus.indexOf(id) === index;
+        });
+        anciensIds.forEach(function (id) {
+          delete p.revisions[id];
+        });
+      }
+      if (typeof p.points !== 'number' || p.points < 0) p.points = 0;
+      return p;
+    } catch (e) {
+      return progressionParDefaut();
+    }
+  }
+
+  function sauverProgression() {
+    try {
+      localStorage.setItem(STORAGE.prog, JSON.stringify(progression));
+    } catch (e) { /* stockage indisponible */ }
+  }
+
+  function majSerie() {
+    var maintenant = new Date();
+    var aujourdHui = dateKey(maintenant);
+    if (progression.dernierJour === aujourdHui) return;
+    var hier = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() - 1);
+    if (progression.dernierJour === dateKey(hier)) progression.serie += 1;
+    else progression.serie = 1;
+    progression.dernierJour = aujourdHui;
+    if (progression.serie > progression.meilleureSerie) progression.meilleureSerie = progression.serie;
+  }
+
+  function rangActuel() {
+    var rang = RANGS[0];
+    var suivant = null;
+    for (var i = 0; i < RANGS.length; i++) {
+      if (progression.points >= RANGS[i].min) rang = RANGS[i];
+      else if (!suivant) suivant = RANGS[i];
+    }
+    return { rang: rang, suivant: suivant };
+  }
+
+  function verifierBadges() {
+    var nouveaux = [];
+    BADGES.forEach(function (b) {
+      if (progression.badges.indexOf(b.id) === -1 && b.test(progression)) {
+        progression.badges.push(b.id);
+        nouveaux.push(b.nom);
+      }
+    });
+    return nouveaux;
+  }
+
+  function marquerVu(a) {
+    if (progression.vus.indexOf(a.id) !== -1) return false;
+    progression.vus.push(a.id);
+    progression.points += POINTS_ARRET;
+    return true;
+  }
+
+  function majProgression(nouveauxBadges) {
+    if (!progression) return;
+    var n = progression.vus.length;
+    var total = ARRETS.length;
+    var pourcent = total ? Math.round((n / total) * 100) : 0;
+    var etat = rangActuel();
+
+    $('stat-points').textContent = String(progression.points);
+    $('stat-rang').textContent = etat.rang.nom;
+    $('stat-serie').textContent = String(progression.serie);
+    $('stat-vus').textContent = n + ' / ' + total;
+
+    $('prog-fill').style.width = pourcent + '%';
+    var bar = $('prog-bar');
+    bar.setAttribute('aria-valuenow', String(n));
+    bar.setAttribute('aria-valuemax', String(total));
+
+    if (etat.suivant) {
+      $('prog-next').textContent = 'Encore ' + (etat.suivant.min - progression.points) + ' points avant le rang « ' + etat.suivant.nom + ' ».';
+    } else {
+      $('prog-next').textContent = 'Rang le plus élevé atteint.';
+    }
+
+    var status = $('prog-status');
+    if (nouveauxBadges && nouveauxBadges.length) {
+      status.textContent = 'Sceau obtenu : ' + nouveauxBadges.join(', ') + '.';
+    } else if (nouveauxBadges) {
+      status.textContent = '';
+    }
+
+    $('header-score').textContent = progression.points + (progression.points > 1 ? ' points' : ' point');
+    $('header-streak').textContent =
+      'Série ' + progression.serie + (progression.serie > 1 ? ' jours' : ' jour');
+
+    var sceauAffiche = 'En quête';
+    for (var badgeIndex = progression.badges.length - 1; badgeIndex >= 0; badgeIndex--) {
+      var badge = BADGES.find(function (item) { return item.id === progression.badges[badgeIndex]; });
+      if (badge) {
+        sceauAffiche = badge.nom;
+        break;
+      }
+    }
+    $('header-seal').textContent = sceauAffiche;
+
+    construireSceaux();
+    construireRevisions();
+
+    var items = document.querySelectorAll('.lib-item');
+    for (var i = 0; i < items.length; i++) {
+      var idx = Number(items[i].getAttribute('data-index'));
+      var lu = items[i].querySelector('.lib-lu');
+      if (lu) lu.hidden = progression.vus.indexOf(ARRETS[idx].id) === -1;
+    }
+  }
+
+  function construireSceaux() {
+    var list = $('badges-list');
+    list.textContent = '';
+    BADGES.forEach(function (b) {
+      var obtenu = progression.badges.indexOf(b.id) !== -1;
+      var li = document.createElement('li');
+      li.className = 'sceau' + (obtenu ? ' is-obtenu' : '');
+
+      var mark = document.createElement('span');
+      mark.className = 'sceau-mark';
+      mark.setAttribute('aria-hidden', 'true');
+
+      var nom = document.createElement('span');
+      nom.className = 'sceau-nom';
+      nom.textContent = b.nom;
+
+      var cond = document.createElement('span');
+      cond.className = 'sceau-cond';
+      cond.textContent = obtenu ? 'Sceau obtenu' : b.condition;
+
+      li.appendChild(mark);
+      li.appendChild(nom);
+      li.appendChild(cond);
+      list.appendChild(li);
+    });
+  }
+
+  var animationCouvertureEnAttente = false;
+
+  function animerCouvertureMobile() {
+    if (animationCouvertureEnAttente) return;
+    animationCouvertureEnAttente = true;
+    window.requestAnimationFrame(function () {
+      var section = $('today');
+      if (section && window.matchMedia('(max-width: 760px)').matches &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var avancement = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / window.innerHeight));
+        section.style.setProperty('--hero-y', String(-window.innerHeight * avancement * 0.42) + 'px');
+        section.style.setProperty('--hero-scale', String(1 - avancement * 0.08));
+        section.style.setProperty('--hero-opacity', String(1 - avancement));
+      } else if (section) {
+        section.style.removeProperty('--hero-y');
+        section.style.removeProperty('--hero-scale');
+        section.style.removeProperty('--hero-opacity');
+      }
+      animationCouvertureEnAttente = false;
+    });
+  }
+
+  function activerRevelationLecture() {
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var blocs = document.querySelectorAll('.today-body > .block');
+    document.documentElement.classList.add('scroll-reveal-ready');
+    var observer = new IntersectionObserver(function (entries, instance) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          instance.unobserve(entry.target);
+        }
+      });
+      if (!document.querySelector('.scroll-reveal-ready .block:not(.is-visible)')) {
+        instance.disconnect();
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+    blocs.forEach(function (bloc) {
+      observer.observe(bloc);
+    });
+  }
+
+  /* ---------- Affichage de l'arrêt ---------- */
+
+  function afficher(index, enRevision) {
+    if (!ARRETS.length) return;
+    currentIndex = ((index % ARRETS.length) + ARRETS.length) % ARRETS.length;
+    modeRevisionQuiz = enRevision === true;
+    var a = ARRETS[currentIndex];
+
+    $('today').setAttribute('data-matiere', a.matiereKey);
+    $('today-matiere').textContent = a.matiere;
+    $('today-eyebrow').textContent = a.court;
+    $('today-matiere-mobile').textContent = a.matiere;
+    $('today-eyebrow-mobile').textContent = a.court + ' · ' + a.date;
+    $('today-date').textContent = a.date;
+    $('today-date').dateTime = a.dateISO;
+    $('today-title').textContent = a.kind + ' ' + a.nom + (a.numero ? ' · ' + a.numero : '');
+    $('today-ref').textContent = a.titre;
+    $('today-ref-mobile').textContent = a.titre;
+    $('today-faits').textContent = a.faits;
+    $('today-probleme').textContent = a.probleme;
+    $('today-solution').textContent = a.solution;
+    $('today-portee').textContent = a.portee;
+
+    var notions = $('today-notions');
+    notions.textContent = '';
+    (a.notions || []).forEach(function (n) {
+      var dt = document.createElement('dt');
+      dt.textContent = n.terme;
+      var dd = document.createElement('dd');
+      dd.textContent = n.definition;
+      notions.appendChild(dt);
+      notions.appendChild(dd);
+    });
+
+    var src = $('today-source');
+    src.href = a.source.url;
+    src.textContent = a.source.label;
+
+    $('today-btn').hidden = currentIndex === todayIndex;
+
+    var items = document.querySelectorAll('.lib-item');
+    for (var i = 0; i < items.length; i++) {
+      var actif = Number(items[i].getAttribute('data-index')) === currentIndex;
+      items[i].classList.toggle('is-current', actif);
+      items[i].setAttribute('aria-current', actif ? 'true' : 'false');
+    }
+
+    var nouveaux = [];
+    if (progression && marquerVu(a)) {
+      nouveaux = verifierBadges();
+      sauverProgression();
+    }
+
+    rendreQuiz(a);
+    majProgression(nouveaux);
+    animerCouvertureMobile();
+  }
+
+  /* ---------- Quiz ---------- */
+
+  function rendreQuiz(a, message) {
+    quizEssais = 0;
+    if (!a.quiz) {
+      $('quiz-assessment').hidden = true;
+      return;
+    }
+    var q = a.quiz;
+    var reussi = !!(progression && progression.quiz[a.id]);
+
+    $('quiz-question').textContent = q.question;
+    var box = $('quiz-options');
+    box.textContent = '';
+
+    q.options.forEach(function (texte, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-option';
+      b.textContent = texte;
+      if (reussi && !modeRevisionQuiz) {
+        b.disabled = true;
+        if (i === q.bonne) b.classList.add('is-correct');
+      } else {
+        b.addEventListener('click', function () {
+          repondreQuiz(a, i, b);
+        });
+      }
+      box.appendChild(b);
+    });
+
+    var feedback = $('quiz-feedback');
+    if (reussi) {
+      feedback.textContent = (message ? message + ' ' : 'Bonne réponse. ') + q.explication;
+      feedback.setAttribute('data-state', 'ok');
+    } else {
+      feedback.textContent = '';
+      feedback.removeAttribute('data-state');
+    }
+
+    $('quiz-assessment').hidden = !reussi;
+    $('assessment-status').textContent = '';
+    var choix = progression && progression.revisions[a.id];
+    var boutonsChoix = document.querySelectorAll('[data-revision-choice]');
+    for (var j = 0; j < boutonsChoix.length; j++) {
+      boutonsChoix[j].setAttribute('aria-pressed', boutonsChoix[j].getAttribute('data-revision-choice') === choix ? 'true' : 'false');
+    }
+  }
+
+  function repondreQuiz(a, choix, bouton) {
+    if (!progression || (progression.quiz[a.id] && !modeRevisionQuiz)) return;
+    var feedback = $('quiz-feedback');
+
+    if (choix === a.quiz.bonne) {
+      if (progression.quiz[a.id] && modeRevisionQuiz) {
+        modeRevisionQuiz = false;
+        sauverProgression();
+        rendreQuiz(a, 'Bonne réponse. Cette révision ne rapporte pas de points supplémentaires.');
+        majProgression();
+      } else {
+        var pts = quizEssais === 0 ? POINTS_QUIZ : POINTS_QUIZ_REPRISE;
+        progression.quiz[a.id] = true;
+        progression.points += pts;
+        var nouveaux = verifierBadges();
+        sauverProgression();
+        rendreQuiz(a, 'Bonne réponse. +' + pts + ' points.');
+        majProgression(nouveaux);
+      }
+    } else {
+      quizEssais += 1;
+      bouton.classList.add('is-wrong');
+      bouton.disabled = true;
+      progression.revisions[a.id] = 'renforcer';
+      sauverProgression();
+      majProgression();
+      feedback.textContent = 'Ce n’est pas la bonne réponse. Réessayez : cet arrêt a été ajouté à vos révisions.';
+      feedback.setAttribute('data-state', 'warn');
+    }
+  }
+
+  function choisirRevision(a, choix) {
+    if (!progression || !a) return;
+    progression.revisions[a.id] = choix;
+    sauverProgression();
+    construireRevisions();
+
+    var boutons = document.querySelectorAll('[data-revision-choice]');
+    for (var i = 0; i < boutons.length; i++) {
+      boutons[i].setAttribute('aria-pressed', boutons[i].getAttribute('data-revision-choice') === choix ? 'true' : 'false');
+    }
+
+    var messages = {
+      maitrise: 'Bien noté : cet arrêt est retiré de votre liste de révisions.',
+      revoir: 'Bien noté : cet arrêt restera dans votre liste pour une prochaine relecture.',
+      renforcer: 'Bien noté : cet arrêt restera dans votre liste d’entraînement.'
+    };
+    $('assessment-status').textContent = messages[choix];
+  }
+
+  function construireRevisions() {
+    var list = $('revision-list');
+    var empty = $('revision-empty');
+    if (!list || !empty) return;
+    list.textContent = '';
+
+    var revisions = [];
+    ARRETS.forEach(function (a, i) {
+      var etat = progression.revisions[a.id];
+      if (etat === 'revoir' || etat === 'renforcer') revisions.push({ arret: a, index: i, etat: etat });
+    });
+
+    $('revision-count').textContent = revisions.length + (revisions.length === 1 ? ' arrêt' : ' arrêts');
+    empty.hidden = revisions.length > 0;
+
+    revisions.forEach(function (revision) {
+      var li = document.createElement('li');
+      li.className = 'revision-item';
+
+      var infos = document.createElement('div');
+      infos.className = 'revision-info';
+
+      var titre = document.createElement('span');
+      titre.className = 'revision-case-title';
+      titre.textContent = revision.arret.titre;
+
+      var meta = document.createElement('span');
+      meta.className = 'revision-case-meta';
+      meta.textContent = dateCourte(revision.arret.dateISO) + ' · ' + revision.arret.courtShort;
+
+      var statut = document.createElement('span');
+      statut.className = 'revision-tag' + (revision.etat === 'renforcer' ? ' is-learning' : '');
+      statut.textContent = revision.etat === 'renforcer' ? 'À retravailler' : 'À revoir';
+
+      var bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.className = 'btn btn-ghost revision-open';
+      bouton.textContent = 'Revoir l’arrêt';
+      bouton.addEventListener('click', function () {
+        afficher(revision.index, true);
+        $('today').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      infos.appendChild(titre);
+      infos.appendChild(meta);
+      li.appendChild(infos);
+      li.appendChild(statut);
+      li.appendChild(bouton);
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- Bibliothèque ---------- */
+
+  function construireBibliotheque() {
+    var list = $('library-list');
+    list.textContent = '';
+    $('library-title').textContent = 'Les arrêts à connaître.';
+    $('library-count').textContent = ARRETS.length + ' arrêts';
+
+    var mois = [];
+    var groupes = {};
+    ARRETS.forEach(function (a, i) {
+      var numeroMois = Number(a.dateISO.slice(5, 7)) - 1;
+      if (!groupes[numeroMois]) {
+        var dateMois = new Date(2000, numeroMois, 1);
+        var details = document.createElement('details');
+        details.className = 'library-month';
+
+        var summary = document.createElement('summary');
+        summary.className = 'month-trigger';
+        summary.textContent = new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(dateMois);
+
+        var count = document.createElement('span');
+        count.className = 'month-count';
+        summary.appendChild(count);
+
+        var entries = document.createElement('div');
+        entries.className = 'month-entries';
+
+        details.appendChild(summary);
+        details.appendChild(entries);
+        groupes[numeroMois] = { details: details, entries: entries, count: count, total: 0 };
+        mois.push(numeroMois);
+      }
+
+      var groupe = groupes[numeroMois];
+      groupe.total += 1;
+      var li = document.createElement('div');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lib-item';
+      btn.setAttribute('data-index', String(i));
+      btn.setAttribute('aria-label', 'Lire : ' + a.titre + ' (' + a.court + ', ' + a.date + ')');
+
+      var date = document.createElement('span');
+      date.className = 'lib-date';
+      date.textContent = dateCourte(a.dateISO);
+
+      var titre = document.createElement('span');
+      titre.className = 'lib-title';
+      titre.textContent = a.titre;
+
+      if (i === todayIndex) {
+        var tag = document.createElement('span');
+        tag.className = 'lib-today';
+        tag.textContent = 'Aujourd’hui';
+        titre.appendChild(tag);
+      }
+
+      var lu = document.createElement('span');
+      lu.className = 'lib-lu';
+      lu.textContent = 'Lu';
+      lu.hidden = !progression || progression.vus.indexOf(a.id) === -1;
+      titre.appendChild(lu);
+
+      var sub = document.createElement('span');
+      sub.className = 'lib-sub';
+      sub.textContent = a.nom + ' · ' + a.courtShort;
+      titre.appendChild(sub);
+
+      var mat = document.createElement('span');
+      mat.className = 'lib-matiere';
+      mat.textContent = a.matiere;
+
+      btn.appendChild(date);
+      btn.appendChild(titre);
+      btn.appendChild(mat);
+
+      btn.addEventListener('click', function () {
+        afficher(i);
+        $('today').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      li.appendChild(btn);
+      groupe.entries.appendChild(li);
+    });
+
+    mois.forEach(function (numeroMois) {
+      var groupe = groupes[numeroMois];
+      groupe.count.textContent = groupe.total + (groupe.total === 1 ? ' arrêt' : ' arrêts');
+      list.appendChild(groupe.details);
+    });
+  }
+
+  /* ---------- Notification quotidienne ---------- */
+
+  function notifSupportee() {
+    return 'Notification' in window;
+  }
+
+  function lireReglage() {
+    return localStorage.getItem(STORAGE.notif) === '1';
+  }
+
+  function lireHeure() {
+    var v = localStorage.getItem(STORAGE.heure);
+    return /^\d{2}:\d{2}$/.test(v || '') ? v : '08:00';
+  }
+
+  function statut(texte, etat) {
+    var el = $('notif-status');
+    el.textContent = texte;
+    if (etat) el.setAttribute('data-state', etat);
+    else el.removeAttribute('data-state');
+  }
+
+  function majInterfaceNotification() {
+    var active = lireReglage() && notifSupportee() && Notification.permission === 'granted';
+    var btn = $('notif-toggle');
+    btn.textContent = active ? 'Désactiver la notification' : 'Activer la notification';
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    btn.className = active ? 'btn btn-outline' : 'btn btn-solid';
+    $('notif-time').value = lireHeure();
+
+    if (active) {
+      statut('Notification activée : l’arrêt du jour est envoyé à ' + lireHeure() + '.', 'ok');
+    } else if (notifSupportee() && Notification.permission === 'denied') {
+      statut('Notifications bloquées pour ce site. Autorisez-les dans les réglages du navigateur, puis réessayez.', 'warn');
+    } else {
+      statut('Non activée.', '');
+    }
+  }
+
+  function demanderPermission() {
+    if (!notifSupportee()) return Promise.resolve('unsupported');
+    if (Notification.permission === 'granted') return Promise.resolve('granted');
+    if (Notification.permission === 'denied') return Promise.resolve('denied');
+    return Notification.requestPermission().catch(function () {
+      return 'denied';
+    });
+  }
+
+  function envoyerNotification(titre, corps) {
+    var options = {
+      body: corps,
+      lang: 'fr',
+      icon: 'icon.svg?v=11',
+      badge: 'icon.svg?v=11',
+      tag: 'jurisprudence-du-jour'
+    };
+    try {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistration().then(function (reg) {
+          if (reg && reg.showNotification) reg.showNotification(titre, options);
+          else new Notification(titre, options);
+        }).catch(function () {
+          try {
+            new Notification(titre, options);
+          } catch (e) { /* ignoré */ }
+        });
+      } else {
+        new Notification(titre, options);
+      }
+    } catch (e) { /* ignoré */ }
+  }
+
+  function corpsDuJour() {
+    var a = ARRETS[todayIndex];
+    return a.titre + ' — ' + a.courtShort + ', ' + a.date;
+  }
+
+  function verifierEnvoi() {
+    if (!lireReglage() || !notifSupportee() || Notification.permission !== 'granted') return;
+    var maintenant = new Date();
+    var parties = lireHeure().split(':').map(Number);
+    var heureEnvoi = new Date(
+      maintenant.getFullYear(),
+      maintenant.getMonth(),
+      maintenant.getDate(),
+      parties[0],
+      parties[1],
+      0,
+      0
+    );
+    if (maintenant < heureEnvoi) return;
+    if (localStorage.getItem(STORAGE.last) === dateKey(maintenant)) return;
+
+    envoyerNotification('Jurisprudence du jour', corpsDuJour());
+    localStorage.setItem(STORAGE.last, dateKey(maintenant));
+  }
+
+  function brancherNotifications() {
+    $('notif-toggle').addEventListener('click', function () {
+      var active = lireReglage() && notifSupportee() && Notification.permission === 'granted';
+
+      if (active) {
+        localStorage.setItem(STORAGE.notif, '0');
+        majInterfaceNotification();
+        statut('Notification désactivée.', '');
+        return;
+      }
+
+      demanderPermission().then(function (perm) {
+        if (perm === 'granted') {
+          localStorage.setItem(STORAGE.notif, '1');
+          majInterfaceNotification();
+          verifierEnvoi();
+        } else if (perm === 'unsupported') {
+          statut('Ce navigateur ne prend pas en charge les notifications.', 'warn');
+        } else {
+          localStorage.setItem(STORAGE.notif, '0');
+          majInterfaceNotification();
+        }
+      });
+    });
+
+    $('notif-test').addEventListener('click', function () {
+      demanderPermission().then(function (perm) {
+        if (perm === 'granted') {
+          envoyerNotification('Jurisprudence du jour', corpsDuJour());
+          statut('Notification de test envoyée.', 'ok');
+        } else if (perm === 'unsupported') {
+          statut('Ce navigateur ne prend pas en charge les notifications.', 'warn');
+        } else {
+          majInterfaceNotification();
+        }
+      });
+    });
+
+    $('notif-time').addEventListener('change', function (e) {
+      var v = /^\d{2}:\d{2}$/.test(e.target.value) ? e.target.value : '08:00';
+      localStorage.setItem(STORAGE.heure, v);
+      majInterfaceNotification();
+      verifierEnvoi();
+    });
+  }
+
+  /* ---------- Démarrage ---------- */
+
+  function init() {
+    if (!ARRETS.length) return;
+
+    todayIndex = indexDuJour();
+    currentIndex = todayIndex;
+
+    progression = chargerProgression();
+    majSerie();
+    var nouveaux = verifierBadges();
+    sauverProgression();
+
+    $('header-date').textContent = dateLong(new Date());
+
+    activerRevelationLecture();
+    construireBibliotheque();
+    afficher(todayIndex);
+
+    $('prev-btn').addEventListener('click', function () {
+      afficher(currentIndex - 1);
+    });
+    $('next-btn').addEventListener('click', function () {
+      afficher(currentIndex + 1);
+    });
+    $('today-btn').addEventListener('click', function () {
+      afficher(todayIndex);
+    });
+    window.addEventListener('scroll', animerCouvertureMobile, { passive: true });
+    window.addEventListener('resize', animerCouvertureMobile);
+    var choixRevision = document.querySelectorAll('[data-revision-choice]');
+    for (var i = 0; i < choixRevision.length; i++) {
+      choixRevision[i].addEventListener('click', function () {
+        choisirRevision(ARRETS[currentIndex], this.getAttribute('data-revision-choice'));
+      });
+    }
+
+    majProgression(nouveaux);
+    majInterfaceNotification();
+    brancherNotifications();
+
+    setInterval(verifierEnvoi, 30000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) verifierEnvoi();
+    });
+    setTimeout(verifierEnvoi, 1500);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () { /* mode hors ligne indisponible */ });
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

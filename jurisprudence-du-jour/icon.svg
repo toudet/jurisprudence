@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Balance de la justice au-dessus d’un livre ouvert">
+  <rect x="12" y="12" width="488" height="488" rx="112" fill="#21374b"/>
+  <circle cx="256" cy="256" r="205" fill="none" stroke="#ad8b50" stroke-width="8"/>
+  <g fill="none" stroke="#d7b66f" stroke-linecap="round" stroke-linejoin="round" stroke-width="13">
+    <path d="M256 113v193M176 163h160"/>
+    <circle cx="256" cy="110" r="9" fill="#d7b66f" stroke="none"/>
+    <path d="m176 163-36 78m36-78 36 78m-72 0a36 19 0 0 0 72 0m120-78-36 78m36-78 36 78m-72 0a36 19 0 0 0 72 0"/>
+    <path d="M219 306h74m-60 0v12h46v-12"/>
+  </g>
+  <path d="M126 329c46-16 91-8 130 21 39-29 84-37 130-21v74c-47-15-91-8-130 21-39-29-83-36-130-21z" fill="#f3efe5" stroke="#d7b66f" stroke-linejoin="round" stroke-width="10"/>
+  <path d="M152 361v52m22-56v47m212-43v52m-22-56v47" fill="none" stroke="#ad8b50" stroke-linecap="round" stroke-width="7"/>
+  <path d="M256 350v74" fill="none" stroke="#84354a" stroke-linecap="round" stroke-width="9"/>
+</svg>

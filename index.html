@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jurisprudence du jour — L’arrêt quotidien des étudiants en droit</title>
+  <meta name="description" content="Chaque jour, une décision de justice datée du même jour, expliquée aux étudiants en droit : faits, problème de droit, solution, portée.">
+  <meta name="theme-color" content="#f3efe5">
+  <link rel="manifest" href="app.json?v=11">
+  <link rel="icon" href="icon.svg?v=11" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=23">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Jurisprudence du jour, accueil">
+      <img class="brand-mark" src="icon.svg?v=11" alt="" aria-hidden="true">
+      <span class="brand-name">Jurisprudence du jour</span>
+    </a>
+    <div class="header-meta">
+      <p class="header-date" id="header-date"></p>
+      <p class="header-score" id="header-score"></p>
+      <p class="header-streak" id="header-streak"></p>
+      <p class="header-seal">
+        <span class="header-seal-label">Sceau</span>
+        <span class="header-seal-name" id="header-seal">En quête</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="today" id="today" data-matiere="civil" aria-labelledby="today-title">
+      <div class="today-head">
+        <p class="eyebrow">
+          <span class="badge" id="today-matiere"></span>
+          <span class="eyebrow-text" id="today-eyebrow"></span>
+        </p>
+        <time class="today-date" id="today-date"></time>
+        <h1 class="today-title" id="today-title"></h1>
+        <p class="today-ref" id="today-ref"></p>
+      </div>
+
+      <div class="today-body">
+        <div class="mobile-case-meta">
+          <p class="eyebrow">
+            <span class="badge" id="today-matiere-mobile"></span>
+            <span class="eyebrow-text" id="today-eyebrow-mobile"></span>
+          </p>
+          <p class="today-ref" id="today-ref-mobile"></p>
+        </div>
+        <div class="block">
+          <h2>Les faits</h2>
+          <p id="today-faits"></p>
+        </div>
+        <div class="block">
+          <h2>La question de droit</h2>
+          <p id="today-probleme"></p>
+        </div>
+        <div class="block">
+          <h2>La solution</h2>
+          <blockquote id="today-solution"></blockquote>
+        </div>
+        <div class="block">
+          <h2>La portée</h2>
+          <p id="today-portee"></p>
+        </div>
+        <div class="block">
+          <h2>Les notions clés</h2>
+          <dl class="notions" id="today-notions"></dl>
+        </div>
+      </div>
+
+      <div class="quiz" aria-labelledby="quiz-title">
+        <h2 class="block-title" id="quiz-title">Vérifier sa compréhension</h2>
+        <p class="quiz-question" id="quiz-question"></p>
+        <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+        <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+        <div class="quiz-assessment" id="quiz-assessment" hidden>
+          <p class="assessment-prompt">Et maintenant, comment situez-vous cet arrêt ?</p>
+          <div class="assessment-options" role="group" aria-label="Choisir son niveau de maîtrise">
+            <button type="button" class="assessment-choice" data-revision-choice="maitrise" aria-pressed="false">
+              <span class="assessment-choice-title">Je la maîtrise</span>
+              <span class="assessment-choice-copy">Je peux la retirer de mes révisions.</span>
+            </button>
+            <button type="button" class="assessment-choice" data-revision-choice="revoir" aria-pressed="false">
+              <span class="assessment-choice-title">À revoir quand même</span>
+              <span class="assessment-choice-copy">Je connais la réponse, mais je veux y revenir.</span>
+            </button>
+            <button type="button" class="assessment-choice" data-revision-choice="renforcer" aria-pressed="false">
+              <span class="assessment-choice-title">Pas encore acquis</span>
+              <span class="assessment-choice-copy">Je veux la garder dans ma liste d’entraînement.</span>
+            </button>
+          </div>
+          <p class="assessment-status" id="assessment-status" role="status"></p>
+        </div>
+      </div>
+
+      <div class="today-foot">
+        <a class="source-link" id="today-source" href="#" target="_blank" rel="noopener">Texte intégral</a>
+        <div class="today-nav">
+          <button type="button" class="btn btn-ghost" id="prev-btn" aria-label="Arrêt précédent">← Précédent</button>
+          <button type="button" class="btn btn-ghost" id="today-btn" hidden>Revenir à l’arrêt du jour</button>
+          <button type="button" class="btn btn-ghost" id="next-btn" aria-label="Arrêt suivant">Suivant →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="progression" aria-labelledby="prog-title">
+      <div class="prog-head">
+        <p class="section-label">Ma progression</p>
+        <h2 class="section-title" id="prog-title">Votre parcours d’étude.</h2>
+        <p class="prog-intro">Chaque nouvel arrêt découvert rapporte 10 points. Un quiz réussi en rapporte 20 s’il est réussi du premier coup, 10 sinon. Revenir chaque jour entretient votre série.</p>
+        <div class="prog-stats">
+          <div class="stat">
+            <span class="stat-num" id="stat-points">0</span>
+            <span class="stat-label">points</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="stat-rang">Apprenti</span>
+            <span class="stat-label">rang</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="stat-serie">0</span>
+            <span class="stat-label">jours de suite</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="stat-vus">0 / 366</span>
+            <span class="stat-label">arrêts découverts</span>
+          </div>
+        </div>
+        <div class="progress-bar" id="prog-bar" role="progressbar" aria-label="Arrêts découverts" aria-valuemin="0" aria-valuemax="366" aria-valuenow="0">
+          <span id="prog-fill"></span>
+        </div>
+        <p class="prog-next" id="prog-next"></p>
+        <p class="prog-status" id="prog-status" role="status"></p>
+      </div>
+      <div class="seals">
+        <h3 class="seals-title">Les sceaux</h3>
+        <p class="seals-intro">Chaque sceau s’obtient en avançant dans l’application.</p>
+        <ul class="seals-list" id="badges-list"></ul>
+      </div>
+      <div class="revision-panel" aria-labelledby="revision-title">
+        <div class="revision-head">
+          <div>
+            <p class="section-label">Révisions</p>
+            <h3 class="seals-title" id="revision-title">À revoir</h3>
+          </div>
+          <span class="revision-count" id="revision-count">0 arrêt</span>
+        </div>
+        <p class="revision-intro">Retrouvez ici les arrêts que vous souhaitez retravailler. Votre sélection est conservée sur cet appareil.</p>
+        <ul class="revision-list" id="revision-list"></ul>
+        <p class="revision-empty" id="revision-empty">Votre liste est vide. Après un quiz, choisissez un arrêt à revoir ou à retravailler.</p>
+      </div>
+      <p class="prog-note">Vos points, votre série et vos sceaux sont enregistrés dans ce navigateur. Ils ne sont pas transmis ailleurs.</p>
+    </section>
+
+    <section class="notify" aria-labelledby="notify-title">
+      <div class="notify-text">
+        <p class="section-label">Notification</p>
+        <h2 class="section-title" id="notify-title">L’arrêt du jour, chaque matin.</h2>
+        <p>Choisissez une heure. Une notification vous transmet l’arrêt du jour avec son principe et sa référence.</p>
+        <p class="notify-note">La notification est envoyée lorsque cette page est ouverte dans votre navigateur, ou lorsque l’application est installée sur votre appareil. Pour une alerte même application fermée, une version avec serveur est nécessaire.</p>
+      </div>
+      <div class="notify-controls">
+        <label class="time-field">
+          <span>Heure d’envoi</span>
+          <input type="time" id="notif-time" value="08:00" step="60">
+        </label>
+        <div class="notify-actions">
+          <button type="button" class="btn btn-solid" id="notif-toggle" aria-pressed="false">Activer la notification</button>
+          <button type="button" class="btn btn-outline" id="notif-test">Essayer maintenant</button>
+        </div>
+        <p class="notify-status" id="notif-status" role="status">Non activée.</p>
+      </div>
+    </section>
+
+    <section class="library" aria-labelledby="library-title">
+      <div class="library-head">
+        <p class="section-label">La bibliothèque</p>
+        <h2 class="section-title" id="library-title">Les arrêts à connaître.</h2>
+        <p class="library-intro">Des arrêts fondateurs aux décisions récentes : des repères de jurisprudence pour les matières du tronc commun.</p>
+      </div>
+      <details class="library-browser" id="library-browser">
+        <summary class="library-trigger">
+          <span>Parcourir par mois</span>
+          <span class="library-count" id="library-count"></span>
+        </summary>
+        <div class="library-list" id="library-list"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Application d’étude. Les résumés sont rédigés à des fins pédagogiques et ne remplacent pas la lecture de la décision.</p>
+    <p>Sources : <a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener">Légifrance</a>, <a href="https://www.conseil-etat.fr" target="_blank" rel="noopener">Conseil d’État</a>, <a href="https://www.conseil-constitutionnel.fr" target="_blank" rel="noopener">Conseil constitutionnel</a>, <a href="https://www.courdecassation.fr" target="_blank" rel="noopener">Cour de cassation</a>, <a href="https://eur-lex.europa.eu" target="_blank" rel="noopener">EUR-Lex</a>.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="data-loader.js?v=1"></script>
+</body>
+</html>

@@ -48,6 +48,6 @@
       return chargerScript('curriculum.js?v=22');
     })
     .then(function () {
-      return chargerScript('app.js?v=22');
+      return chargerScript('app.js?v=23');
     });
 })();

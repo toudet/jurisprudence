@@ -313,7 +313,7 @@
 
   function afficher(index, enRevision) {
     if (!ARRETS.length) return;
-    currentIndex = ((index % ARRETS.length) + ARRETS.length) % ARRETS.length;
+    currentIndex = Math.max(0, Math.min(todayIndex, index));
     modeRevisionQuiz = enRevision === true;
     var a = ARRETS[currentIndex];
 
@@ -348,6 +348,8 @@
     src.textContent = a.source.label;
 
     $('today-btn').hidden = currentIndex === todayIndex;
+    $('prev-btn').disabled = currentIndex === 0;
+    $('next-btn').disabled = currentIndex === todayIndex;
 
     var items = document.querySelectorAll('.lib-item');
     for (var i = 0; i < items.length; i++) {
@@ -475,7 +477,9 @@
     var revisions = [];
     ARRETS.forEach(function (a, i) {
       var etat = progression.revisions[a.id];
-      if (etat === 'revoir' || etat === 'renforcer') revisions.push({ arret: a, index: i, etat: etat });
+      if (i <= todayIndex && (etat === 'revoir' || etat === 'renforcer')) {
+        revisions.push({ arret: a, index: i, etat: etat });
+      }
     });
 
     $('revision-count').textContent = revisions.length + (revisions.length === 1 ? ' arrêt' : ' arrêts');
@@ -523,12 +527,12 @@
   function construireBibliotheque() {
     var list = $('library-list');
     list.textContent = '';
-    $('library-title').textContent = 'Les arrêts à connaître.';
-    $('library-count').textContent = ARRETS.length + ' arrêts';
+    $('library-count').textContent = (todayIndex + 1) + ' arrêts';
 
     var mois = [];
     var groupes = {};
     ARRETS.forEach(function (a, i) {
+      if (i > todayIndex) return;
       var numeroMois = Number(a.dateISO.slice(5, 7)) - 1;
       if (!groupes[numeroMois]) {
         var dateMois = new Date(2000, numeroMois, 1);

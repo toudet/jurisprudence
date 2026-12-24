@@ -1,12 +1,12 @@
-var CACHE = 'jurisprudence-du-jour-v24';
+var CACHE = 'jurisprudence-du-jour-v25';
 var ASSETS = [
   './',
   './index.html',
-  './styles.css?v=23',
+  './styles.css?v=24',
   './data.js',
   './data-loader.js?v=1',
   './curriculum.js?v=22',
-  './app.js?v=22',
+  './app.js?v=23',
   './icon.svg?v=11',
   './app.json?v=11'
 ];

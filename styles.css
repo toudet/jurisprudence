@@ -428,6 +428,15 @@ blockquote {
   border-color: var(--ink);
 }
 
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.btn-ghost:disabled:hover {
+  border-color: var(--line);
+}
+
 .btn-solid {
   background: var(--ink);
   color: var(--paper);
@@ -587,6 +596,10 @@ input:focus-visible,
 .library-head {
   max-width: 60ch;
   margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.library .revision-panel {
+  margin-bottom: 20px;
 }
 
 .library-intro {

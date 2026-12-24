@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
   <header class="site-header">
@@ -141,18 +141,6 @@
         <p class="seals-intro">Chaque sceau s’obtient en avançant dans l’application.</p>
         <ul class="seals-list" id="badges-list"></ul>
       </div>
-      <div class="revision-panel" aria-labelledby="revision-title">
-        <div class="revision-head">
-          <div>
-            <p class="section-label">Révisions</p>
-            <h3 class="seals-title" id="revision-title">À revoir</h3>
-          </div>
-          <span class="revision-count" id="revision-count">0 arrêt</span>
-        </div>
-        <p class="revision-intro">Retrouvez ici les arrêts que vous souhaitez retravailler. Votre sélection est conservée sur cet appareil.</p>
-        <ul class="revision-list" id="revision-list"></ul>
-        <p class="revision-empty" id="revision-empty">Votre liste est vide. Après un quiz, choisissez un arrêt à revoir ou à retravailler.</p>
-      </div>
       <p class="prog-note">Vos points, votre série et vos sceaux sont enregistrés dans ce navigateur. Ils ne sont pas transmis ailleurs.</p>
     </section>
 
@@ -179,12 +167,24 @@
     <section class="library" aria-labelledby="library-title">
       <div class="library-head">
         <p class="section-label">La bibliothèque</p>
-        <h2 class="section-title" id="library-title">Les arrêts à connaître.</h2>
-        <p class="library-intro">Des arrêts fondateurs aux décisions récentes : des repères de jurisprudence pour les matières du tronc commun.</p>
+        <h2 class="section-title" id="library-title">Les arrêts passés.</h2>
+        <p class="library-intro">Retrouvez les arrêts des jours déjà écoulés. Ceux des jours à venir seront accessibles le moment venu.</p>
+      </div>
+      <div class="revision-panel" aria-labelledby="revision-title">
+        <div class="revision-head">
+          <div>
+            <p class="section-label">Révisions</p>
+            <h3 class="seals-title" id="revision-title">Mes arrêts à revoir</h3>
+          </div>
+          <span class="revision-count" id="revision-count">0 arrêt</span>
+        </div>
+        <p class="revision-intro">Retrouvez ici les arrêts que vous avez choisis de revoir. Votre sélection est conservée sur cet appareil.</p>
+        <ul class="revision-list" id="revision-list"></ul>
+        <p class="revision-empty" id="revision-empty">Votre liste est vide. Après un quiz, choisissez un arrêt à revoir ou à retravailler.</p>
       </div>
       <details class="library-browser" id="library-browser">
         <summary class="library-trigger">
-          <span>Parcourir par mois</span>
+          <span>Parcourir les arrêts passés par mois</span>
           <span class="library-count" id="library-count"></span>
         </summary>
         <div class="library-list" id="library-list"></div>

@@ -349,7 +349,6 @@
 
     $('today-btn').hidden = currentIndex === todayIndex;
     $('prev-btn').disabled = currentIndex === 0;
-    $('next-btn').disabled = currentIndex === todayIndex;
 
     var items = document.querySelectorAll('.lib-item');
     for (var i = 0; i < items.length; i++) {
@@ -779,9 +778,6 @@
 
     $('prev-btn').addEventListener('click', function () {
       afficher(currentIndex - 1);
-    });
-    $('next-btn').addEventListener('click', function () {
-      afficher(currentIndex + 1);
     });
     $('today-btn').addEventListener('click', function () {
       afficher(todayIndex);

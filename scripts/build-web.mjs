@@ -36,7 +36,7 @@ await build({
   bundle: true,
   format: 'iife',
   platform: 'browser',
-  target: ['safari16.4'],
+  target: ['safari16.0'],
   outfile: new URL('native-bridge.js', webDir).pathname
 });
 

@@ -5,8 +5,9 @@
     notif: 'jurisprudence.notification',
     heure: 'jurisprudence.heure',
     last: 'jurisprudence.derniereNotification',
-    prog: 'jurisprudence.progression'
+    prog: 'jurisprudence.progression.v2'
   };
+  var LEGACY_PROGRESS_KEY = 'jurisprudence.progression';
 
   var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -55,6 +56,12 @@
   var quizEssais = 0;
   var modeRevisionQuiz = false;
   var progression = null;
+  var progressionStorageSnapshot = null;
+  var progressionStorageAvailable = true;
+  var progressionAlerte = '';
+  var remappagesValides = Object.keys(ID_REMAPS).every(function (id) {
+    return typeof ID_REMAPS[id] === 'string' && !!trouverArret(ID_REMAPS[id]);
+  });
 
   function $(id) {
     return document.getElementById(id);
@@ -112,7 +119,7 @@
   }
 
   function migrerId(id) {
-    return possedeRemappage(id) ? ID_REMAPS[id] : id;
+    return remappagesValides && possedeRemappage(id) ? ID_REMAPS[id] : id;
   }
 
   function remapperClesProgression(valeurs) {
@@ -126,10 +133,56 @@
     return resultat;
   }
 
+  function signalerProblemeProgression(message) {
+    progressionAlerte = message;
+    var status = $('prog-status');
+    if (status) {
+      status.textContent = message;
+      status.setAttribute('data-state', 'warn');
+    }
+  }
+
   function chargerProgression() {
+    var contenu;
+    var cleSource = STORAGE.prog;
     try {
-      var p = JSON.parse(localStorage.getItem(STORAGE.prog) || 'null');
-      if (!p || typeof p !== 'object') return progressionParDefaut();
+      contenu = localStorage.getItem(STORAGE.prog);
+      if (contenu === null) {
+        cleSource = LEGACY_PROGRESS_KEY;
+        contenu = localStorage.getItem(LEGACY_PROGRESS_KEY);
+      }
+    } catch (e) {
+      progressionStorageAvailable = false;
+      signalerProblemeProgression('Impossible de lire la progression enregistrée. Elle n’a pas été modifiée; rechargez la page ou restaurez une sauvegarde.');
+      return progressionParDefaut();
+    }
+
+    if (contenu === null) {
+      progressionStorageSnapshot = null;
+      if (!remappagesValides) {
+        progressionStorageAvailable = false;
+        signalerProblemeProgression('La migration des identifiants de fiches est invalide. Les données enregistrées sont conservées sans modification.');
+      }
+      return progressionParDefaut();
+    }
+
+    var p;
+    try {
+      p = JSON.parse(contenu);
+      if (!p || typeof p !== 'object' || Array.isArray(p)) throw new Error('Format de progression invalide.');
+    } catch (e) {
+      progressionStorageAvailable = false;
+      signalerProblemeProgression('La progression enregistrée est illisible. Elle n’a pas été modifiée; restaurez une sauvegarde valide.');
+      return progressionParDefaut();
+    }
+
+    progressionStorageSnapshot = cleSource === STORAGE.prog ? contenu : null;
+    if (!remappagesValides) {
+      progressionStorageAvailable = false;
+      signalerProblemeProgression('La migration des identifiants de fiches est invalide. Les données enregistrées sont conservées sans modification.');
+    }
+
+    try {
       var d = progressionParDefaut();
       for (var k in d) {
         if (!(k in p)) p[k] = d[k];
@@ -138,7 +191,7 @@
       if (!Array.isArray(p.badges)) p.badges = [];
       if (!p.quiz || typeof p.quiz !== 'object') p.quiz = {};
       if (!p.revisions || typeof p.revisions !== 'object' || Array.isArray(p.revisions)) p.revisions = {};
-      if (Object.keys(ID_REMAPS).length) {
+      if (remappagesValides && Object.keys(ID_REMAPS).length) {
         p.vus = p.vus.map(function (id) {
           return migrerId(id);
         }).filter(function (id, index, vus) {
@@ -150,14 +203,35 @@
       if (typeof p.points !== 'number' || p.points < 0) p.points = 0;
       return p;
     } catch (e) {
+      progressionStorageAvailable = false;
+      signalerProblemeProgression('La progression enregistrée ne peut pas être migrée. Elle n’a pas été modifiée; restaurez une sauvegarde valide.');
       return progressionParDefaut();
     }
   }
 
   function sauverProgression() {
+    if (!progressionStorageAvailable) return false;
+    var contenu;
     try {
-      localStorage.setItem(STORAGE.prog, JSON.stringify(progression));
-    } catch (e) { /* stockage indisponible */ }
+      contenu = JSON.stringify(progression);
+      if (localStorage.getItem(STORAGE.prog) !== progressionStorageSnapshot) {
+        progressionStorageAvailable = false;
+        signalerProblemeProgression('La progression a été modifiée dans une autre version ou un autre onglet. Rechargez la page avant de continuer pour éviter d’écraser ces données.');
+        return false;
+      }
+    } catch (e) {
+      progressionStorageAvailable = false;
+      signalerProblemeProgression('Impossible de vérifier la progression enregistrée. Aucune donnée n’a été écrasée.');
+      return false;
+    }
+    try {
+      localStorage.setItem(STORAGE.prog, contenu);
+      progressionStorageSnapshot = contenu;
+      return true;
+    } catch (e) {
+      signalerProblemeProgression('Impossible d’enregistrer la progression. Vérifiez l’espace de stockage disponible.');
+      return false;
+    }
   }
 
   function majSerie() {
@@ -223,10 +297,14 @@
     }
 
     var status = $('prog-status');
-    if (nouveauxBadges && nouveauxBadges.length) {
+    if (progressionAlerte) {
+      status.textContent = progressionAlerte;
+      status.setAttribute('data-state', 'warn');
+    } else if (nouveauxBadges && nouveauxBadges.length) {
       status.textContent = 'Sceau obtenu : ' + nouveauxBadges.join(', ') + '.';
     } else if (nouveauxBadges) {
       status.textContent = '';
+      status.removeAttribute('data-state');
     }
 
     $('header-score').textContent = progression.points + (progression.points > 1 ? ' points' : ' point');
@@ -639,11 +717,20 @@
   }
 
   function lireReglage() {
-    return localStorage.getItem(STORAGE.notif) === '1';
+    try {
+      return localStorage.getItem(STORAGE.notif) === '1';
+    } catch (e) {
+      return false;
+    }
   }
 
   function lireHeure() {
-    var v = localStorage.getItem(STORAGE.heure);
+    var v;
+    try {
+      v = localStorage.getItem(STORAGE.heure);
+    } catch (e) {
+      return '08:00';
+    }
     return /^\d{2}:\d{2}$/.test(v || '') ? v : '08:00';
   }
 
@@ -913,7 +1000,7 @@
   }
 
   function idConnu(id) {
-    return !!trouverArret(id) || possedeRemappage(id);
+    return !!trouverArret(id) || (remappagesValides && possedeRemappage(id));
   }
 
   function progressionImportable(valeur) {
@@ -923,6 +1010,10 @@
     }
 
     var p = valeur.progression;
+    var champsProgression = ['points', 'serie', 'meilleureSerie', 'dernierJour', 'vus', 'quiz', 'revisions', 'badges'];
+    if (Object.keys(p).some(function (cle) { return champsProgression.indexOf(cle) === -1; })) {
+      throw new Error('La sauvegarde contient des champs de progression inconnus.');
+    }
     var integer = function (number) { return Number.isSafeInteger(number) && number >= 0; };
     var dateValide = function (date) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
@@ -996,7 +1087,11 @@
       }
       var progressionRestauree = progressionImportable(sauvegarde);
       if (!window.confirm('Cette opération remplacera la progression de cet appareil. Continuer ?')) return;
-      localStorage.setItem(STORAGE.prog, JSON.stringify(progressionRestauree));
+      var contenu = JSON.stringify(progressionRestauree);
+      localStorage.setItem(STORAGE.prog, contenu);
+      progressionStorageSnapshot = contenu;
+      progressionStorageAvailable = true;
+      progressionAlerte = '';
       transfertStatut('Progression restaurée.', 'ok');
       window.location.reload();
     } catch (error) {

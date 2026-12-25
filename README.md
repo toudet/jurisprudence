@@ -17,7 +17,7 @@ npm test
 npm run build:web
 ```
 
-Le script copie une liste explicite de fichiers racine dans `www/` et y ajoute le bridge natif compilé. Aucun fichier HTML, JavaScript ou CSS n’est téléchargé à distance par l’application.
+Le script copie une liste explicite de fichiers racine dans `www/` et y ajoute le bridge natif compilé pour Safari/iOS 16. Le HTML et le code de l’application sont embarqués. Une feuille de style Google Fonts et ses fichiers de polices sont toutefois chargés depuis `fonts.googleapis.com` et `fonts.gstatic.com` lorsque le réseau est disponible; les polices système servent de remplacement hors ligne.
 
 ## Générer et ouvrir le projet iOS (sur Mac)
 
@@ -49,4 +49,4 @@ Pour mettre à jour le contenu, modifiez `arrets.json` à la racine puis exécut
 
 Dans Capacitor, les rappels quotidiens sont planifiés localement sur l’appareil; aucun serveur de notifications n’est utilisé. Dans la PWA, la notification web actuelle ne peut être vérifiée qu’avec la page active.
 
-La progression demeure locale. L’interface permet de télécharger une sauvegarde JSON sur le Web, de la partager dans l’application iOS, puis de restaurer un fichier ou de coller son contenu JSON sur un autre appareil. L’import remplace la progression locale après confirmation.
+La progression demeure locale et n’est pas synchronisée sur un serveur. Au premier lancement de cette version, les données de l’ancienne clé sont copiées vers une nouvelle clé sans supprimer l’original. Si les données sont illisibles, si le stockage échoue ou si une autre version a modifié la progression, l’application signale le problème et évite de remplacer silencieusement la sauvegarde. Exportez régulièrement une sauvegarde JSON : le Web la télécharge, l’application iOS la partage, puis un fichier ou son contenu peut être restauré sur un autre appareil. L’import remplace la progression locale après confirmation.
